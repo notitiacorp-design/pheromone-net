@@ -154,4 +154,47 @@ describe('deterministic probes', () => {
     expect(extractProviderHint(new Headers({ 'x-vercel-id': 'cdg1::abc' }))).toBe('vercel');
     expect(extractProviderHint(new Headers({ 'x-amz-cf-id': 'xyz' }))).toBe('aws-cloudfront');
   });
+
+  it('treats non-WAF 401/403 as healthy when expected_auth is true, but still flags WAF and 5xx', async () => {
+    const json401 = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ error: 'Unauthorized' }), {
+          status: 401,
+          headers: { 'content-type': 'application/json' },
+        })
+    ) as unknown as typeof fetch;
+
+    const okRes = await probeEndpoint(
+      {
+        id: 'openai-models',
+        url: 'https://api.openai.com/v1/models',
+        probe_type: 'http_get',
+        expected_auth: 1,
+      },
+      { fetchFn: json401, lookupFn: mockLookup }
+    );
+    expect(okRes.run.ok).toBe(1);
+    expect(okRes.run.http_status).toBe(401);
+    expect(okRes.run.failure_type).toBe('none');
+
+    const waf403 = vi.fn(
+      async () =>
+        new Response('<!DOCTYPE html><html><title>Just a moment...</title></html>', {
+          status: 403,
+          headers: { 'content-type': 'text/html', 'cf-mitigated': 'challenge' },
+        })
+    ) as unknown as typeof fetch;
+
+    const wafRes = await probeEndpoint(
+      {
+        id: 'openai-models',
+        url: 'https://api.openai.com/v1/models',
+        probe_type: 'http_get',
+        expected_auth: 1,
+      },
+      { fetchFn: waf403, lookupFn: mockLookup }
+    );
+    expect(wafRes.run.ok).toBe(0);
+    expect(wafRes.run.failure_type).toBe('antibot_waf');
+  });
 });

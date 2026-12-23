@@ -124,7 +124,9 @@ function isValidMcpInitializeResponse(headers: Headers, body: string): boolean {
 }
 
 export async function probeEndpoint(
-  endpoint: Pick<Endpoint, 'id' | 'url' | 'probe_type'>,
+  endpoint: Pick<Endpoint, 'id' | 'url' | 'probe_type'> & {
+    expected_auth?: number | boolean;
+  },
   deps: ProbeDeps = {}
 ): Promise<ProbeResult> {
   const fetchFn = deps.fetchFn ?? fetch;
@@ -182,6 +184,7 @@ export async function probeEndpoint(
     const rawBody = await res.text();
     const snippet = rawBody.slice(0, 500);
     const status = res.status;
+    const expectsAuth = Boolean(endpoint.expected_auth);
 
     let ok = 1;
     let failureType: FailureType = 'none';
@@ -192,6 +195,9 @@ export async function probeEndpoint(
     } else if (status >= 500) {
       ok = 0;
       failureType = 'http_5xx';
+    } else if (expectsAuth && (status === 401 || status === 403)) {
+      ok = 1;
+      failureType = 'none';
     } else if (endpoint.probe_type === 'x402_head') {
       if (status === 402) {
         if (!isValidX402Response(res.headers, rawBody)) {

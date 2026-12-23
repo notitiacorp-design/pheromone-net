@@ -366,6 +366,9 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
                       </td>
                       <td>
                         <span class="badge">{entry.category}</span>
+                        {entry.expected_auth === 1 ? (
+                          <span class="badge" style="margin-left:4px;color:#94a3b8;">auth-gated</span>
+                        ) : null}
                       </td>
                       <td>
                         <div class="gauge-row">

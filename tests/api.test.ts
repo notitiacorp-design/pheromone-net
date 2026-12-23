@@ -131,11 +131,22 @@ describe('Hono API and x402 Give-to-Get gate', () => {
     });
     expect(lead.status).toBe(201);
 
+    upsertEndpoint(db, {
+      id: 'ep-auth',
+      url: 'https://auth.example.com/v1',
+      name: 'Auth-Gated API',
+      category: 'ai_api',
+      probe_type: 'http_get',
+      expected_auth: 1,
+    });
+
     const weekly = await app.request('/api/report/weekly.md');
     expect(weekly.status).toBe(200);
     const md = await weekly.text();
     expect(md).toContain('# Pheromone-Net — Weekly Agent Friction Report');
     expect(md).toContain('Example API');
+    expect(md).toContain('## Auth Required (Expected 401/403 — Healthy)');
+    expect(md).toContain('Auth-Gated API');
     db.close();
   });
 });

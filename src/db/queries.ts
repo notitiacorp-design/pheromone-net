@@ -22,6 +22,7 @@ export interface UpsertEndpointInput {
   probe_type: ProbeType;
   host_ip?: string | null;
   provider_hint?: string | null;
+  expected_auth?: number;
   active?: number;
 }
 
@@ -78,6 +79,7 @@ export interface IndexEntry {
   probe_type: ProbeType;
   host_ip: string | null;
   provider_hint: string | null;
+  expected_auth: number;
   friction_score: number;
   failure_rate_24h: number;
   last_failure_type: FailureType | null;
@@ -88,8 +90,8 @@ export interface IndexEntry {
 
 export function upsertEndpoint(db: Database.Database, input: UpsertEndpointInput): void {
   const stmt = db.prepare(`
-    INSERT INTO endpoints (id, url, name, category, probe_type, host_ip, provider_hint, active)
-    VALUES (@id, @url, @name, @category, @probe_type, @host_ip, @provider_hint, @active)
+    INSERT INTO endpoints (id, url, name, category, probe_type, host_ip, provider_hint, expected_auth, active)
+    VALUES (@id, @url, @name, @category, @probe_type, @host_ip, @provider_hint, @expected_auth, @active)
     ON CONFLICT(id) DO UPDATE SET
       url = excluded.url,
       name = excluded.name,
@@ -97,6 +99,7 @@ export function upsertEndpoint(db: Database.Database, input: UpsertEndpointInput
       probe_type = excluded.probe_type,
       host_ip = COALESCE(excluded.host_ip, endpoints.host_ip),
       provider_hint = COALESCE(excluded.provider_hint, endpoints.provider_hint),
+      expected_auth = excluded.expected_auth,
       active = excluded.active
   `);
   stmt.run({
@@ -107,6 +110,7 @@ export function upsertEndpoint(db: Database.Database, input: UpsertEndpointInput
     probe_type: input.probe_type,
     host_ip: input.host_ip ?? null,
     provider_hint: input.provider_hint ?? null,
+    expected_auth: input.expected_auth ?? 0,
     active: input.active ?? 1,
   });
 }
@@ -234,6 +238,7 @@ export function getPheromoneIndex(
       e.probe_type,
       e.host_ip,
       e.provider_hint,
+      e.expected_auth,
       COALESCE(p.friction_score, 0) AS friction_score,
       COALESCE(p.failure_rate_24h, 0) AS failure_rate_24h,
       p.last_failure_type,

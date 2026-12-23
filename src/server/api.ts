@@ -53,29 +53,55 @@ export function scoreToStatus(score: number): PreflightStatus {
 
 export function generateWeeklyMarkdown(db: Database.Database): string {
   const entries = getPheromoneIndex(db);
-  const top10 = entries.slice(0, 10);
+  const failing = entries.filter((e) => e.friction_score > 0);
+  const topFriction = failing.slice(0, 10);
+  const authExpectedHealthy = entries.filter(
+    (e) => e.expected_auth === 1 && e.friction_score === 0
+  );
+  const publicHealthy = entries.filter(
+    (e) => e.expected_auth === 0 && e.friction_score === 0
+  );
   const dateStr = new Date().toISOString().slice(0, 10);
 
   const lines: string[] = [
     `# Pheromone-Net — Weekly Agent Friction Report (${dateStr})`,
     '',
-    `Monitored endpoints: **${entries.length}**`,
+    `Monitored endpoints: **${entries.length}** | Active friction: **${failing.length}** | Public healthy: **${publicHealthy.length}** | Auth required (expected): **${authExpectedHealthy.length}**`,
     '',
-    '## Top 10 Highest-Friction Endpoints',
+    '## Top Friction Endpoints (Real Failures & Drift)',
     '',
-    '| Rank | Endpoint | Category | Friction | 24h Fail Rate | Last Failure | Shared Domain | Workaround |',
-    '| --- | --- | --- | ---: | ---: | --- | --- | --- |',
   ];
 
-  top10.forEach((e, idx) => {
-    const failPct = `${Math.round(e.failure_rate_24h * 100)}%`;
-    const failure = e.last_failure_type ?? 'none';
-    const shared = e.shared_domain_group ?? '—';
-    const workaround = (e.last_workaround ?? 'None recorded').replace(/\|/g, '\\|');
+  if (topFriction.length === 0) {
+    lines.push('_No active friction detected across monitored endpoints._');
+  } else {
     lines.push(
-      `| ${idx + 1} | [${e.name}](${e.url}) | \`${e.category}\` | **${e.friction_score.toFixed(1)}/100** | ${failPct} | \`${failure}\` | ${shared} | ${workaround} |`
+      '| Rank | Endpoint | Category | Friction | 24h Fail Rate | Last Failure | Shared Domain | Workaround |',
+      '| --- | --- | --- | ---: | ---: | --- | --- | --- |'
     );
-  });
+    topFriction.forEach((e, idx) => {
+      const failPct = `${Math.round(e.failure_rate_24h * 100)}%`;
+      const failure = e.last_failure_type ?? 'none';
+      const shared = e.shared_domain_group ?? '—';
+      const workaround = (e.last_workaround ?? 'None recorded').replace(/\|/g, '\\|');
+      lines.push(
+        `| ${idx + 1} | [${e.name}](${e.url}) | \`${e.category}\` | **${e.friction_score.toFixed(1)}/100** | ${failPct} | \`${failure}\` | ${shared} | ${workaround} |`
+      );
+    });
+  }
+
+  if (authExpectedHealthy.length > 0) {
+    lines.push(
+      '',
+      '## Auth Required (Expected 401/403 — Healthy)',
+      '',
+      'These endpoints returned their expected unauthenticated `401`/`403` without WAF challenges, `5xx`, or timeouts:',
+      '',
+      authExpectedHealthy
+        .map((e) => `- [${e.name}](${e.url}) (\`${e.category}\`)`)
+        .join('\n')
+    );
+  }
 
   lines.push(
     '',

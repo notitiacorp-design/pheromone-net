@@ -25,6 +25,7 @@ export interface Endpoint {
   probe_type: ProbeType;
   host_ip: string | null;
   provider_hint: string | null;
+  expected_auth: number;
   active: number;
 }
 
@@ -89,6 +90,7 @@ export function initSchema(db: Database.Database): void {
       probe_type TEXT NOT NULL CHECK (probe_type IN ('http_get', 'mcp_init', 'x402_head')),
       host_ip TEXT,
       provider_hint TEXT,
+      expected_auth INTEGER NOT NULL DEFAULT 0,
       active INTEGER NOT NULL DEFAULT 1
     );
 
@@ -157,6 +159,11 @@ export function initSchema(db: Database.Database): void {
       created_at INTEGER NOT NULL
     );
   `);
+
+  const cols = db.prepare('PRAGMA table_info(endpoints)').all() as Array<{ name: string }>;
+  if (!cols.some((c) => c.name === 'expected_auth')) {
+    db.exec('ALTER TABLE endpoints ADD COLUMN expected_auth INTEGER NOT NULL DEFAULT 0');
+  }
 }
 
 export function openDb(dbPath: string = process.env.DB_PATH || 'data/pheromone.db'): Database.Database {

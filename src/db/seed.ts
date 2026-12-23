@@ -12,6 +12,7 @@ const SeedEndpointSchema = z.object({
   name: z.string().min(1),
   category: z.enum(['mcp', 'ai_api', 'x402', 'checkout']),
   probe_type: z.enum(['http_get', 'mcp_init', 'x402_head']),
+  expected_auth: z.boolean().optional().default(false),
 });
 
 const SeedsFileSchema = z.array(SeedEndpointSchema);
@@ -25,7 +26,10 @@ export function seedEndpoints(
 
   const tx = db.transaction(() => {
     for (const ep of seeds) {
-      upsertEndpoint(db, ep);
+      upsertEndpoint(db, {
+        ...ep,
+        expected_auth: ep.expected_auth ? 1 : 0,
+      });
     }
   });
   tx();
