@@ -139,21 +139,30 @@ describe('Ops guardrails: rate limiting and snapshot diffs', () => {
     db.close();
   });
 
-  it('serves /logo.webp and renders logo + favicon in Agent Friction Index HTML', async () => {
+  it('serves brand assets (/logo.webp, /icon.jpg, /og-banner.jpg) and renders reskinned HTML', async () => {
     const db = openDb(':memory:');
     const app = createServerApp(db);
 
-    const logoRes = await app.request('/logo.webp');
-    expect(logoRes.status).toBe(200);
-    expect(logoRes.headers.get('content-type')).toBe('image/webp');
-    const bytes = new Uint8Array(await logoRes.arrayBuffer());
-    expect(bytes.byteLength).toBeGreaterThan(1000);
+    for (const [path, mime] of [
+      ['/logo.webp', 'image/webp'],
+      ['/icon.jpg', 'image/jpeg'],
+      ['/og-banner.jpg', 'image/jpeg'],
+    ] as const) {
+      const res = await app.request(path);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('content-type')).toBe(mime);
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      expect(bytes.byteLength).toBeGreaterThan(1000);
+    }
 
     const pageRes = await app.request('/');
     expect(pageRes.status).toBe(200);
     const html = await pageRes.text();
-    expect(html).toContain('href="/logo.webp"');
-    expect(html).toContain('src="/logo.webp"');
+    expect(html).toContain('href="/icon.jpg"');
+    expect(html).toContain('src="/icon.jpg"');
+    expect(html).toContain('content="/og-banner.jpg"');
+    expect(html).toContain('#43F58C');
+    expect(html).toContain('Chakra+Petch');
     db.close();
   });
 });

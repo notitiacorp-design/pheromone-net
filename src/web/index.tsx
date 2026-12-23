@@ -14,9 +14,9 @@ function formatFreshness(updatedAt: number | null, nowMs: number): string {
 }
 
 function scoreColor(score: number): string {
-  if (score >= 50) return '#ef4444';
-  if (score >= 20) return '#f59e0b';
-  return '#10b981';
+  if (score >= 50) return '#ff4d4f';
+  if (score >= 20) return '#f5b841';
+  return '#43F58C';
 }
 
 const MCP_SNIPPET = `{
@@ -31,30 +31,38 @@ const MCP_SNIPPET = `{
 
 const INLINE_STYLES = `
   :root {
-    --bg: #05080b;
-    --panel: #0c1218;
-    --border: #19242e;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #4ade80;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --bg: #000000;
+    --panel: #060b08;
+    --panel-elev: #0a120d;
+    --halation: #144D2C;
+    --border: #143622;
+    --text: #E6F2EB;
+    --muted: #8aa395;
+    --accent: #43F58C;
+    --font-display: 'Chakra Petch', 'JetBrains Mono', ui-monospace, monospace;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(20, 77, 44, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 77, 44, 0.14) 1px, transparent 1px);
+    background-size: 36px 36px;
     color: var(--text);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.5;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 64px; }
   header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--halation);
     padding-bottom: 20px;
     margin-bottom: 24px;
   }
@@ -64,19 +72,35 @@ const INLINE_STYLES = `
     gap: 16px;
   }
   .brand-logo {
-    width: 64px;
-    height: 64px;
+    width: 60px;
+    height: 60px;
     border-radius: 10px;
-    border: 1px solid #143624;
-    background: #000;
+    border: 1px solid var(--halation);
+    background: #000000;
     object-fit: cover;
-    box-shadow: 0 0 18px rgba(74, 222, 128, 0.18);
+    box-shadow: 0 0 22px rgba(67, 245, 140, 0.22);
   }
-  h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; font-family: var(--mono); }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-family: var(--font-display);
+    color: var(--text);
+  }
+  h1 .accent {
+    color: var(--accent);
+    text-shadow: 0 0 14px rgba(67, 245, 140, 0.35);
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
   .kpis {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 14px;
     margin-bottom: 22px;
   }
@@ -85,9 +109,23 @@ const INLINE_STYLES = `
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 16px 18px;
+    box-shadow: inset 0 1px 0 rgba(67, 245, 140, 0.06);
   }
-  .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .kpi-value { font-size: 1.75rem; font-weight: 700; font-family: var(--mono); margin-top: 4px; }
+  .kpi-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-family: var(--font-display);
+  }
+  .kpi-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(67, 245, 140, 0.25);
+    margin-top: 4px;
+  }
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -102,20 +140,32 @@ const INLINE_STYLES = `
     color: var(--muted);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 7px 13px;
-    font-size: 0.85rem;
-    font-family: var(--mono);
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
     cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
-  .tab.active, .tab:hover { color: var(--text); border-color: var(--accent); }
+  .tab.active, .tab:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(20, 77, 44, 0.28);
+    box-shadow: 0 0 12px rgba(67, 245, 140, 0.16);
+  }
   .search {
     background: var(--panel);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 8px 12px;
-    min-width: 260px;
+    min-width: 270px;
     font-size: 0.88rem;
+    font-family: var(--font-mono);
+  }
+  .search:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(67, 245, 140, 0.16);
   }
   .table-wrap {
     overflow-x: auto;
@@ -124,32 +174,66 @@ const INLINE_STYLES = `
     border-radius: 8px;
   }
   table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    font-family: var(--mono);
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
   }
+  th {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-family: var(--font-display);
+    background: var(--panel-elev);
+  }
+  tbody tr:hover { background: rgba(20, 77, 44, 0.14); }
   tr:last-child td { border-bottom: none; }
   .ep-name { font-weight: 600; color: var(--text); }
-  .ep-url { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); word-break: break-all; }
+  .ep-url {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    word-break: break-all;
+  }
   .badge {
     display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.73rem;
-    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 2px 8px;
     border-radius: 4px;
     border: 1px solid var(--border);
-    background: #0f172a;
-    color: #cbd5e1;
+    background: #030805;
+    color: var(--text);
   }
-  .badge-alert { border-color: #7f1d1d; background: #450a0a; color: #fca5a5; margin-top: 4px; }
-  .gauge-row { display: flex; align-items: center; gap: 10px; min-width: 130px; }
-  .gauge-track { flex: 1; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+  .badge-auth {
+    margin-left: 5px;
+    border-color: var(--halation);
+    color: var(--muted);
+  }
+  .badge-alert {
+    border-color: #7f1d1d;
+    background: #2b0909;
+    color: #fca5a5;
+    margin-top: 5px;
+  }
+  .gauge-row { display: flex; align-items: center; gap: 10px; min-width: 134px; }
+  .gauge-track {
+    flex: 1;
+    height: 8px;
+    background: #0d1d14;
+    border: 1px solid #122a1c;
+    border-radius: 99px;
+    overflow: hidden;
+  }
   .gauge-fill { height: 100%; border-radius: 99px; }
-  .score-num { font-family: var(--mono); font-weight: 600; min-width: 38px; text-align: right; }
+  .score-num {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    min-width: 40px;
+    text-align: right;
+  }
   .grid-bottom {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -160,47 +244,70 @@ const INLINE_STYLES = `
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 18px 20px;
+    padding: 20px 22px;
   }
-  .card h2 { margin: 0 0 10px; font-size: 1.02rem; font-family: var(--mono); }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
   pre {
-    background: #05080d;
-    border: 1px solid var(--border);
+    background: #000000;
+    border: 1px solid var(--halation);
     border-radius: 6px;
-    padding: 12px;
+    padding: 12px 14px;
     overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: #cbd5e1;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    color: var(--text);
+  }
+  code {
+    font-family: var(--font-mono);
+    color: var(--accent);
   }
   .btn {
     display: inline-block;
-    background: #4ade80;
-    color: #03190c;
-    font-weight: 600;
+    background: var(--accent);
+    color: #001408;
+    font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
     border: none;
     border-radius: 6px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    padding: 9px 15px;
+    font-size: 0.86rem;
     cursor: pointer;
     text-decoration: none;
+    box-shadow: 0 0 16px rgba(67, 245, 140, 0.22);
   }
+  .btn:hover { filter: brightness(1.06); }
   .btn-secondary {
-    background: transparent;
+    background: rgba(20, 77, 44, 0.22);
     color: var(--accent);
-    border: 1px solid var(--border);
+    border: 1px solid var(--halation);
+    box-shadow: none;
     margin-left: 8px;
   }
+  .btn-secondary:hover { border-color: var(--accent); }
   form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   input[type="email"], input[type="text"] {
-    background: #05080d;
+    background: #000000;
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 9px 12px;
     font-size: 0.88rem;
+    font-family: var(--font-mono);
   }
-  .form-msg { font-size: 0.85rem; min-height: 20px; }
+  input[type="email"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(67, 245, 140, 0.16);
+  }
+  .form-msg { font-size: 0.85rem; min-height: 20px; font-family: var(--font-mono); }
 `;
 
 const CLIENT_SCRIPT = `
@@ -253,7 +360,7 @@ const CLIENT_SCRIPT = `
         var email = document.getElementById('b2b-email').value.trim();
         var domain = document.getElementById('b2b-domain').value.trim();
         msg.textContent = 'Enregistrement...';
-        msg.style.color = '#94a3b8';
+        msg.style.color = '#8aa395';
         fetch('/api/alerts/signup', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -263,16 +370,16 @@ const CLIENT_SCRIPT = `
           .then(function (res) {
             if (res.ok) {
               msg.textContent = 'Inscription confirmée : alertes activées pour ' + domain + '.';
-              msg.style.color = '#10b981';
+              msg.style.color = '#43F58C';
               form.reset();
             } else {
               msg.textContent = res.d.error || 'Erreur de validation.';
-              msg.style.color = '#ef4444';
+              msg.style.color = '#ff4d4f';
             }
           })
           .catch(function () {
             msg.textContent = 'Erreur réseau, veuillez réessayer.';
-            msg.style.color = '#ef4444';
+            msg.style.color = '#ff4d4f';
           });
       });
     }
@@ -302,15 +409,30 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
           name="description"
           content="Stigmergic failure oracle and navigability index for AI agents across MCP, AI APIs, x402, and Checkout endpoints."
         />
-        <link rel="icon" type="image/webp" href="/logo.webp" />
+        <link rel="icon" type="image/jpeg" href="/icon.jpg" />
+        <link rel="apple-touch-icon" href="/icon.jpg" />
+        <meta property="og:type" content="website" />
         <meta property="og:title" content="Pheromone-Net — Agent Friction Index" />
         <meta
           property="og:description"
           content="Real-time stigmergic friction scores, shared failure domains, and workarounds for AI agents."
         />
-        <meta property="og:image" content="/logo.webp" />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:image" content="/logo.webp" />
+        <meta property="og:image" content="/og-banner.jpg" />
+        <meta property="og:image:width" content="1280" />
+        <meta property="og:image:height" content="720" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Pheromone-Net — Agent Friction Index" />
+        <meta
+          name="twitter:description"
+          content="Stigmergic failure oracle for AI agents across MCP, AI APIs, x402, and Checkout endpoints."
+        />
+        <meta name="twitter:image" content="/og-banner.jpg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        />
         <style>{raw(INLINE_STYLES)}</style>
       </head>
       <body>
@@ -319,13 +441,15 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
             <div class="brand">
               <img
                 class="brand-logo"
-                src="/logo.webp"
-                alt="Pheromone-Net logo"
-                width="64"
-                height="64"
+                src="/icon.jpg"
+                alt="Pheromone-Net emblem"
+                width="60"
+                height="60"
               />
               <div>
-                <h1>Pheromone-Net — Agent Friction Index</h1>
+                <h1>
+                  <span class="accent">Pheromone-Net</span> — Agent Friction Index
+                </h1>
                 <div class="subtitle">
                   Oracle stigmergique d&apos;échecs partagés et de navigabilité pour agents IA (évaporation ½-vie 12h)
                 </div>
@@ -403,7 +527,7 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
                       <td>
                         <span class="badge">{entry.category}</span>
                         {entry.expected_auth === 1 ? (
-                          <span class="badge" style="margin-left:4px;color:#94a3b8;">auth-gated</span>
+                          <span class="badge badge-auth">auth-gated</span>
                         ) : null}
                       </td>
                       <td>
@@ -423,7 +547,7 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
                         <span class="badge">{entry.last_failure_type ?? 'none'}</span>
                       </td>
                       <td>{entry.last_workaround ?? '—'}</td>
-                      <td style="white-space:nowrap;color:#94a3b8;font-family:var(--mono);font-size:0.8rem;">
+                      <td style="white-space:nowrap;color:#8aa395;font-family:var(--font-mono);font-size:0.79rem;">
                         {formatFreshness(entry.updated_at, nowMs)}
                       </td>
                     </tr>
@@ -436,7 +560,7 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
           <section class="grid-bottom">
             <div class="card">
               <h2>Connecter votre agent (MCP)</h2>
-              <p style="color:#94a3b8;font-size:0.86rem;margin-top:0;">
+              <p style="color:#8aa395;font-size:0.86rem;margin-top:0;">
                 Expose <code>check_endpoint</code> et <code>report_failure</code> (Give-to-Get : 1 échec vérifié = 7 jours gratuits).
               </p>
               <pre id="mcp-snippet">{MCP_SNIPPET}</pre>
@@ -451,8 +575,8 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
             </div>
 
             <div class="card">
-              <h2>Recevoir les alertes de régression pour votre domaine</h2>
-              <p style="color:#94a3b8;font-size:0.86rem;margin-top:0;">
+              <h2>Alertes de régression pour votre domaine</h2>
+              <p style="color:#8aa395;font-size:0.86rem;margin-top:0;">
                 Soyez notifié dès que les agents IA rencontrent une hausse de friction (WAF, handshake MCP, x402) sur votre domaine.
               </p>
               <form id="b2b-form">
@@ -483,4 +607,3 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
 export function renderAgentFrictionIndex(entries: IndexEntry[], nowMs?: number) {
   return <AgentFrictionIndexPage entries={entries} nowMs={nowMs} />;
 }
-

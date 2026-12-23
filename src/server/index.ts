@@ -9,23 +9,31 @@ import { seedEndpoints } from '../db/seed.js';
 import { createApiApp } from './api.js';
 import { renderAgentFrictionIndex } from '../web/index.js';
 
+const STATIC_ASSETS: Record<string, { file: string; contentType: string }> = {
+  '/logo.webp': { file: 'public/logo.webp', contentType: 'image/webp' },
+  '/icon.jpg': { file: 'public/icon.jpg', contentType: 'image/jpeg' },
+  '/og-banner.jpg': { file: 'public/og-banner.jpg', contentType: 'image/jpeg' },
+};
+
 export function createServerApp(db: Database.Database) {
   const app = createApiApp(db);
-  const logoPath = resolve(process.cwd(), 'public/logo.webp');
-  let cachedLogo: Buffer | null = null;
+  const assetCache = new Map<string, Buffer>();
 
-  app.get('/logo.webp', (c) => {
-    if (!cachedLogo && existsSync(logoPath)) {
-      cachedLogo = readFileSync(logoPath);
-    }
-    if (!cachedLogo) {
-      return c.notFound();
-    }
-    return c.body(new Uint8Array(cachedLogo), 200, {
-      'Content-Type': 'image/webp',
-      'Cache-Control': 'public, max-age=86400',
+  for (const [route, meta] of Object.entries(STATIC_ASSETS)) {
+    app.get(route, (c) => {
+      let buf = assetCache.get(route);
+      if (!buf) {
+        const absPath = resolve(process.cwd(), meta.file);
+        if (!existsSync(absPath)) return c.notFound();
+        buf = readFileSync(absPath);
+        assetCache.set(route, buf);
+      }
+      return c.body(new Uint8Array(buf), 200, {
+        'Content-Type': meta.contentType,
+        'Cache-Control': 'public, max-age=86400',
+      });
     });
-  });
+  }
 
   app.get('/', (c) => {
     const entries = getPheromoneIndex(db);
