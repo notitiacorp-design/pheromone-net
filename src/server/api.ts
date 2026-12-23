@@ -54,7 +54,7 @@ export function scoreToStatus(score: number): PreflightStatus {
 export function generateWeeklyMarkdown(db: Database.Database): string {
   const entries = getPheromoneIndex(db);
   const failing = entries.filter((e) => e.friction_score > 0);
-  const topFriction = failing.slice(0, 10);
+  const topFriction = failing.slice(0, 12);
   const authExpectedHealthy = entries.filter(
     (e) => e.expected_auth === 1 && e.friction_score === 0
   );

@@ -80,6 +80,118 @@
     "expected_auth": true
   },
   {
+    "id": "together-models",
+    "url": "https://api.together.xyz/v1/models",
+    "name": "Together AI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "fireworks-models",
+    "url": "https://api.fireworks.ai/inference/v1/models",
+    "name": "Fireworks AI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "xai-models",
+    "url": "https://api.x.ai/v1/models",
+    "name": "xAI Grok API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "perplexity-api",
+    "url": "https://api.perplexity.ai/chat/completions",
+    "name": "Perplexity API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "cerebras-models",
+    "url": "https://api.cerebras.ai/v1/models",
+    "name": "Cerebras Inference API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "sambanova-models",
+    "url": "https://api.sambanova.ai/v1/models",
+    "name": "SambaNova Cloud API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "ai21-api",
+    "url": "https://api.ai21.com/studio/v1/models",
+    "name": "AI21 Studio API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "elevenlabs-voices",
+    "url": "https://api.elevenlabs.io/v1/voices",
+    "name": "ElevenLabs Voices API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "deepgram-projects",
+    "url": "https://api.deepgram.com/v1/projects",
+    "name": "Deepgram Speech API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "assemblyai-transcript",
+    "url": "https://api.assemblyai.com/v2/transcript",
+    "name": "AssemblyAI Transcript API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "stability-engines",
+    "url": "https://api.stability.ai/v1/engines/list",
+    "name": "Stability AI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "jina-reader",
+    "url": "https://r.jina.ai/https://example.com",
+    "name": "Jina AI Reader",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "deepinfra-models",
+    "url": "https://api.deepinfra.com/v1/openai/models",
+    "name": "DeepInfra OpenAI Models API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "tavily-search",
+    "url": "https://api.tavily.com/search",
+    "name": "Tavily Search API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
     "id": "github-api-zen",
     "url": "https://api.github.com/zen",
     "name": "GitHub REST API",
@@ -96,12 +208,60 @@
     "expected_auth": false
   },
   {
+    "id": "ollama-library",
+    "url": "https://ollama.com/api/tags",
+    "name": "Ollama Public Registry API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "nvidia-nim-models",
+    "url": "https://integrate.api.nvidia.com/v1/models",
+    "name": "NVIDIA NIM API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
     "id": "mcp-cloudflare-docs",
     "url": "https://docs.mcp.cloudflare.com/mcp",
     "name": "Cloudflare Docs MCP",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": false
+  },
+  {
+    "id": "mcp-cloudflare-api",
+    "url": "https://mcp.cloudflare.com/mcp",
+    "name": "Cloudflare API MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudflare-browser",
+    "url": "https://browser.mcp.cloudflare.com/mcp",
+    "name": "Cloudflare Browser Rendering MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudflare-bindings",
+    "url": "https://bindings.mcp.cloudflare.com/sse",
+    "name": "Cloudflare Workers Bindings MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudflare-observability",
+    "url": "https://observability.mcp.cloudflare.com/sse",
+    "name": "Cloudflare Observability MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
   },
   {
     "id": "mcp-github-copilot",
@@ -168,6 +328,318 @@
     "expected_auth": false
   },
   {
+    "id": "mcp-huggingface",
+    "url": "https://huggingface.co/mcp",
+    "name": "HuggingFace Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-notion",
+    "url": "https://mcp.notion.com/mcp",
+    "name": "Notion MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-figma",
+    "url": "https://mcp.figma.com/mcp",
+    "name": "Figma Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-vercel",
+    "url": "https://mcp.vercel.com/mcp",
+    "name": "Vercel MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-atlassian",
+    "url": "https://mcp.atlassian.com/v2/mcp",
+    "name": "Atlassian Rovo MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-asana",
+    "url": "https://mcp.asana.com/sse",
+    "name": "Asana MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-canva",
+    "url": "https://mcp.canva.com/mcp",
+    "name": "Canva Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-buildkite",
+    "url": "https://mcp.buildkite.com/mcp",
+    "name": "Buildkite MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-box",
+    "url": "https://mcp.box.com",
+    "name": "Box Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-intercom",
+    "url": "https://mcp.intercom.com/sse",
+    "name": "Intercom MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-paypal",
+    "url": "https://mcp.paypal.com/sse",
+    "name": "PayPal Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-square",
+    "url": "https://mcp.squareup.com/sse",
+    "name": "Square Payments MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-plaid",
+    "url": "https://api.dashboard.plaid.com/mcp/sse",
+    "name": "Plaid Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-prisma",
+    "url": "https://mcp.prisma.io/mcp",
+    "name": "Prisma Postgres MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-netlify",
+    "url": "https://netlify-mcp.netlify.app/mcp",
+    "name": "Netlify Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-webflow",
+    "url": "https://mcp.webflow.com/sse",
+    "name": "Webflow CMS MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-wix",
+    "url": "https://mcp.wix.com/sse",
+    "name": "Wix CMS MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-zapier",
+    "url": "https://mcp.zapier.com/api/mcp/mcp",
+    "name": "Zapier Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-apify",
+    "url": "https://mcp.apify.com",
+    "name": "Apify Scraping MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-hubspot",
+    "url": "https://app.hubspot.com/mcp/v1/http",
+    "name": "HubSpot CRM MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-monday",
+    "url": "https://mcp.monday.com/sse",
+    "name": "monday.com MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-jam",
+    "url": "https://mcp.jam.dev/mcp",
+    "name": "Jam.dev Debugging MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-astro-docs",
+    "url": "https://mcp.docs.astro.build/mcp",
+    "name": "Astro Docs MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-semgrep",
+    "url": "https://mcp.semgrep.ai/sse",
+    "name": "Semgrep Security MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-gitmcp-docs",
+    "url": "https://gitmcp.io/docs",
+    "name": "GitMCP Docs Server",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-openzeppelin-solidity",
+    "url": "https://mcp.openzeppelin.com/contracts/solidity/mcp",
+    "name": "OpenZeppelin Solidity MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-openzeppelin-cairo",
+    "url": "https://mcp.openzeppelin.com/contracts/cairo/mcp",
+    "name": "OpenZeppelin Cairo MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-openzeppelin-stellar",
+    "url": "https://mcp.openzeppelin.com/contracts/stellar/mcp",
+    "name": "OpenZeppelin Stellar MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-manifold",
+    "url": "https://api.manifold.markets/v0/mcp",
+    "name": "Manifold Markets MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-javadocs",
+    "url": "https://www.javadocs.dev/mcp",
+    "name": "Javadocs.dev MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-findadomain",
+    "url": "https://api.findadomain.dev/mcp",
+    "name": "Find-A-Domain MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-context-awesome",
+    "url": "https://www.context-awesome.com/api/mcp",
+    "name": "Context Awesome MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-openmesh",
+    "url": "https://api.openmesh.dev/mcp",
+    "name": "OpenMesh Discovery MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-llmtxt",
+    "url": "https://mcp.llmtxt.dev/sse",
+    "name": "LLM.txt Analysis MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-code402",
+    "url": "https://mcp.code402.dev/mcp",
+    "name": "code402 Storefront MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-payapi-market",
+    "url": "https://payapi.market/mcp",
+    "name": "PayAPI Market MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentnexus",
+    "url": "https://agentnexus.app/api/public/mcp",
+    "name": "Agent Nexus Registry MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-toolgrep",
+    "url": "https://toolgrep.com/mcp",
+    "name": "toolgrep Discovery MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agent-deals",
+    "url": "https://agent-deals.gm-tools.workers.dev/mcp",
+    "name": "Agent Deals x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
     "id": "x402-org-facilitator",
     "url": "https://x402.org/facilitator/supported",
     "name": "x402 Reference Facilitator",
@@ -195,6 +667,102 @@
     "id": "x402-payai-network",
     "url": "https://facilitator.payai.network/supported",
     "name": "PayAI x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-xpay-facilitator",
+    "url": "https://facilitator.xpay.sh/supported",
+    "name": "xpay x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-ultravioleta-facilitator",
+    "url": "https://facilitator.ultravioletadao.xyz/supported",
+    "name": "Ultravioleta DAO x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-dexter-facilitator",
+    "url": "https://x402.dexter.cash/supported",
+    "name": "Dexter x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-goplausible-facilitator",
+    "url": "https://facilitator.goplausible.xyz/supported",
+    "name": "GoPlausible x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-cascade-facilitator",
+    "url": "https://facilitator.cascade.fyi/supported",
+    "name": "Cascade x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-polygon-facilitator",
+    "url": "https://x402.polygon.technology/supported",
+    "name": "Polygon Labs x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-openfacilitator",
+    "url": "https://pay.openfacilitator.io/supported",
+    "name": "OpenFacilitator x402",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-pieverse-facilitator",
+    "url": "https://facilitator.pieverse.io/supported",
+    "name": "Pieverse x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-celo-mainnet",
+    "url": "https://api.x402.celo.org/supported",
+    "name": "Celo Mainnet x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-celo-sepolia",
+    "url": "https://api.x402.sepolia.celo.org/supported",
+    "name": "Celo Sepolia x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-openzeppelin-stellar",
+    "url": "https://channels.openzeppelin.com/x402/supported",
+    "name": "OpenZeppelin Stellar x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": true
+  },
+  {
+    "id": "x402-tempo-facilitator",
+    "url": "https://api.tempo.xyz/v1/x402/supported",
+    "name": "Tempo x402 Facilitator",
     "category": "x402",
     "probe_type": "x402_head",
     "expected_auth": false
@@ -235,6 +803,78 @@
     "id": "checkout-paypal-oauth",
     "url": "https://api-m.paypal.com/v1/oauth2/token",
     "name": "PayPal Checkout OAuth",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-square-locations",
+    "url": "https://connect.squareup.com/v2/locations",
+    "name": "Square Commerce API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-mollie-methods",
+    "url": "https://api.mollie.com/v2/methods",
+    "name": "Mollie Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-polar-products",
+    "url": "https://api.polar.sh/v1/products/",
+    "name": "Polar.sh Commerce API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-gumroad-products",
+    "url": "https://api.gumroad.com/v2/products",
+    "name": "Gumroad Checkout API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-razorpay-orders",
+    "url": "https://api.razorpay.com/v1/orders",
+    "name": "Razorpay Orders API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-adyen-checkout",
+    "url": "https://checkout-test.adyen.com/v71/paymentMethods",
+    "name": "Adyen Checkout API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-wise-profiles",
+    "url": "https://api.wise.com/v1/profiles",
+    "name": "Wise Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-checkoutcom-payments",
+    "url": "https://api.sandbox.checkout.com/payments",
+    "name": "Checkout.com Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-dodo-payments",
+    "url": "https://live.dodopayments.com/payments",
+    "name": "Dodo Payments API",
     "category": "checkout",
     "probe_type": "http_get",
     "expected_auth": true

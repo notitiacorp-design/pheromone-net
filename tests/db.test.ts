@@ -105,11 +105,11 @@ describe('SQLite schema and CRUD queries', () => {
     db.close();
   });
 
-  it('loads all 30 seed endpoints from data/seeds.json', () => {
+  it('loads 100+ seed endpoints from data/seeds.json', () => {
     const db = openDb(':memory:');
     const count = seedEndpoints(db, resolve(process.cwd(), 'data/seeds.json'));
-    expect(count).toBe(30);
-    expect(getActiveEndpoints(db)).toHaveLength(30);
+    expect(count).toBeGreaterThanOrEqual(100);
+    expect(getActiveEndpoints(db)).toHaveLength(count);
     db.close();
   });
 });
