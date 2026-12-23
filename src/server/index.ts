@@ -1,4 +1,6 @@
 import { serve } from '@hono/node-server';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type Database from 'better-sqlite3';
 import { getActiveEndpoints, getPheromoneIndex } from '../db/queries.js';
@@ -9,6 +11,21 @@ import { renderAgentFrictionIndex } from '../web/index.js';
 
 export function createServerApp(db: Database.Database) {
   const app = createApiApp(db);
+  const logoPath = resolve(process.cwd(), 'public/logo.webp');
+  let cachedLogo: Buffer | null = null;
+
+  app.get('/logo.webp', (c) => {
+    if (!cachedLogo && existsSync(logoPath)) {
+      cachedLogo = readFileSync(logoPath);
+    }
+    if (!cachedLogo) {
+      return c.notFound();
+    }
+    return c.body(new Uint8Array(cachedLogo), 200, {
+      'Content-Type': 'image/webp',
+      'Cache-Control': 'public, max-age=86400',
+    });
+  });
 
   app.get('/', (c) => {
     const entries = getPheromoneIndex(db);

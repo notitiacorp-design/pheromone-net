@@ -7,6 +7,7 @@ import {
   formatSnapshotDiffMarkdown,
 } from '../src/engine/snapshot.js';
 import { createApiApp } from '../src/server/api.js';
+import { createServerApp } from '../src/server/index.js';
 
 describe('Ops guardrails: rate limiting and snapshot diffs', () => {
   it('enforces 429 rate limiting on POST /api/alerts/signup after 5 requests per IP', async () => {
@@ -135,6 +136,24 @@ describe('Ops guardrails: rate limiting and snapshot diffs', () => {
     expect(md).toContain('Drifting MCP');
     expect(md).toContain('Recovered');
     expect(md).toContain('Recovering API');
+    db.close();
+  });
+
+  it('serves /logo.webp and renders logo + favicon in Agent Friction Index HTML', async () => {
+    const db = openDb(':memory:');
+    const app = createServerApp(db);
+
+    const logoRes = await app.request('/logo.webp');
+    expect(logoRes.status).toBe(200);
+    expect(logoRes.headers.get('content-type')).toBe('image/webp');
+    const bytes = new Uint8Array(await logoRes.arrayBuffer());
+    expect(bytes.byteLength).toBeGreaterThan(1000);
+
+    const pageRes = await app.request('/');
+    expect(pageRes.status).toBe(200);
+    const html = await pageRes.text();
+    expect(html).toContain('href="/logo.webp"');
+    expect(html).toContain('src="/logo.webp"');
     db.close();
   });
 });

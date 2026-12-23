@@ -31,12 +31,12 @@ const MCP_SNIPPET = `{
 
 const INLINE_STYLES = `
   :root {
-    --bg: #090d12;
-    --panel: #111822;
-    --border: #1e293b;
+    --bg: #05080b;
+    --panel: #0c1218;
+    --border: #19242e;
     --text: #e2e8f0;
     --muted: #94a3b8;
-    --accent: #38bdf8;
+    --accent: #4ade80;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   * { box-sizing: border-box; }
@@ -52,14 +52,28 @@ const INLINE_STYLES = `
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 16px;
     border-bottom: 1px solid var(--border);
     padding-bottom: 20px;
     margin-bottom: 24px;
   }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    border: 1px solid #143624;
+    background: #000;
+    object-fit: cover;
+    box-shadow: 0 0 18px rgba(74, 222, 128, 0.18);
+  }
   h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; font-family: var(--mono); }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
   .kpis {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -161,8 +175,8 @@ const INLINE_STYLES = `
   }
   .btn {
     display: inline-block;
-    background: #0ea5e9;
-    color: #031525;
+    background: #4ade80;
+    color: #03190c;
     font-weight: 600;
     border: none;
     border-radius: 6px;
@@ -284,15 +298,37 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Pheromone-Net — Agent Friction Index</title>
+        <meta
+          name="description"
+          content="Stigmergic failure oracle and navigability index for AI agents across MCP, AI APIs, x402, and Checkout endpoints."
+        />
+        <link rel="icon" type="image/webp" href="/logo.webp" />
+        <meta property="og:title" content="Pheromone-Net — Agent Friction Index" />
+        <meta
+          property="og:description"
+          content="Real-time stigmergic friction scores, shared failure domains, and workarounds for AI agents."
+        />
+        <meta property="og:image" content="/logo.webp" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content="/logo.webp" />
         <style>{raw(INLINE_STYLES)}</style>
       </head>
       <body>
         <div class="wrap">
           <header>
-            <div>
-              <h1>Pheromone-Net — Agent Friction Index</h1>
-              <div class="subtitle">
-                Oracle stigmergique d&apos;échecs partagés et de navigabilité pour agents IA (évaporation ½-vie 12h)
+            <div class="brand">
+              <img
+                class="brand-logo"
+                src="/logo.webp"
+                alt="Pheromone-Net logo"
+                width="64"
+                height="64"
+              />
+              <div>
+                <h1>Pheromone-Net — Agent Friction Index</h1>
+                <div class="subtitle">
+                  Oracle stigmergique d&apos;échecs partagés et de navigabilité pour agents IA (évaporation ½-vie 12h)
+                </div>
               </div>
             </div>
             <div>
