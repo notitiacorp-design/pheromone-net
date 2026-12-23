@@ -386,10 +386,13 @@ const CLIENT_SCRIPT = `
   })();
 `;
 
-export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number }> = ({
-  entries,
-  nowMs = Date.now(),
-}) => {
+export const AgentFrictionIndexPage: FC<{
+  entries: IndexEntry[];
+  nowMs?: number;
+  publicBaseUrl?: string;
+}> = ({ entries, nowMs = Date.now(), publicBaseUrl = process.env.PUBLIC_BASE_URL }) => {
+  const baseUrl = (publicBaseUrl ?? '').trim().replace(/\/+$/, '');
+  const ogImageUrl = baseUrl ? `${baseUrl}/og-banner.jpg` : '/og-banner.jpg';
   const total = entries.length;
   const avgFriction =
     total > 0
@@ -412,12 +415,13 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
         <link rel="icon" type="image/jpeg" href="/icon.jpg" />
         <link rel="apple-touch-icon" href="/icon.jpg" />
         <meta property="og:type" content="website" />
+        {baseUrl ? <meta property="og:url" content={`${baseUrl}/`} /> : null}
         <meta property="og:title" content="Pheromone-Net — Agent Friction Index" />
         <meta
           property="og:description"
           content="Real-time stigmergic friction scores, shared failure domains, and workarounds for AI agents."
         />
-        <meta property="og:image" content="/og-banner.jpg" />
+        <meta property="og:image" content={ogImageUrl} />
         <meta property="og:image:width" content="1280" />
         <meta property="og:image:height" content="720" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -426,7 +430,7 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
           name="twitter:description"
           content="Stigmergic failure oracle for AI agents across MCP, AI APIs, x402, and Checkout endpoints."
         />
-        <meta name="twitter:image" content="/og-banner.jpg" />
+        <meta name="twitter:image" content={ogImageUrl} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
         <link
@@ -604,6 +608,15 @@ export const AgentFrictionIndexPage: FC<{ entries: IndexEntry[]; nowMs?: number 
   );
 };
 
-export function renderAgentFrictionIndex(entries: IndexEntry[], nowMs?: number) {
-  return <AgentFrictionIndexPage entries={entries} nowMs={nowMs} />;
+export function renderAgentFrictionIndex(
+  entries: IndexEntry[],
+  options: { nowMs?: number; publicBaseUrl?: string } = {}
+) {
+  return (
+    <AgentFrictionIndexPage
+      entries={entries}
+      nowMs={options.nowMs}
+      publicBaseUrl={options.publicBaseUrl}
+    />
+  );
 }

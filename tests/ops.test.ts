@@ -155,14 +155,33 @@ describe('Ops guardrails: rate limiting and snapshot diffs', () => {
       expect(bytes.byteLength).toBeGreaterThan(1000);
     }
 
-    const pageRes = await app.request('/');
+    const pageRes = await app.request('/', {
+      headers: {
+        Host: 'index.pheromone-net.org',
+        'X-Forwarded-Proto': 'https',
+      },
+    });
     expect(pageRes.status).toBe(200);
     const html = await pageRes.text();
     expect(html).toContain('href="/icon.jpg"');
     expect(html).toContain('src="/icon.jpg"');
-    expect(html).toContain('content="/og-banner.jpg"');
+    expect(html).toContain('content="https://index.pheromone-net.org/og-banner.jpg"');
+    expect(html).toContain('property="og:url" content="https://index.pheromone-net.org/"');
     expect(html).toContain('#43F58C');
     expect(html).toContain('Chakra+Petch');
+
+    const prevBase = process.env.PUBLIC_BASE_URL;
+    process.env.PUBLIC_BASE_URL = 'https://pheromone.dev/';
+    try {
+      const envRes = await app.request('/');
+      const envHtml = await envRes.text();
+      expect(envHtml).toContain('content="https://pheromone.dev/og-banner.jpg"');
+      expect(envHtml).toContain('property="og:url" content="https://pheromone.dev/"');
+    } finally {
+      if (prevBase === undefined) delete process.env.PUBLIC_BASE_URL;
+      else process.env.PUBLIC_BASE_URL = prevBase;
+    }
+
     db.close();
   });
 });

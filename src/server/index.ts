@@ -37,7 +37,15 @@ export function createServerApp(db: Database.Database) {
 
   app.get('/', (c) => {
     const entries = getPheromoneIndex(db);
-    return c.html(renderAgentFrictionIndex(entries));
+    let publicBaseUrl = process.env.PUBLIC_BASE_URL?.trim();
+    if (!publicBaseUrl) {
+      const host = c.req.header('x-forwarded-host') || c.req.header('host');
+      const proto = c.req.header('x-forwarded-proto') || new URL(c.req.url).protocol.replace(/:$/, '');
+      if (host) {
+        publicBaseUrl = `${proto}://${host}`;
+      }
+    }
+    return c.html(renderAgentFrictionIndex(entries, { publicBaseUrl }));
   });
 
   return app;
