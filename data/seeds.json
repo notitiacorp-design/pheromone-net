@@ -1,0 +1,212 @@
+[
+  {
+    "id": "openai-models",
+    "url": "https://api.openai.com/v1/models",
+    "name": "OpenAI API (Models)",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "anthropic-messages",
+    "url": "https://api.anthropic.com/v1/messages",
+    "name": "Anthropic API (Messages)",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "mistral-models",
+    "url": "https://api.mistral.ai/v1/models",
+    "name": "Mistral AI API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "google-gemini-api",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models",
+    "name": "Google Gemini API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "deepseek-models",
+    "url": "https://api.deepseek.com/v1/models",
+    "name": "DeepSeek API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "groq-models",
+    "url": "https://api.groq.com/openai/v1/models",
+    "name": "Groq Inference API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "openrouter-models",
+    "url": "https://openrouter.ai/api/v1/models",
+    "name": "OpenRouter Public Models",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "huggingface-api",
+    "url": "https://huggingface.co/api/models?limit=1",
+    "name": "HuggingFace Hub API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "cohere-models",
+    "url": "https://api.cohere.com/v1/models",
+    "name": "Cohere API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "replicate-api",
+    "url": "https://api.replicate.com/v1/models",
+    "name": "Replicate API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "github-api-zen",
+    "url": "https://api.github.com/zen",
+    "name": "GitHub REST API",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "cloudflare-trace",
+    "url": "https://www.cloudflare.com/cdn-cgi/trace",
+    "name": "Cloudflare Edge Trace",
+    "category": "ai_api",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "mcp-cloudflare-docs",
+    "url": "https://docs.mcp.cloudflare.com/mcp",
+    "name": "Cloudflare Docs MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-github-copilot",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "name": "GitHub Remote MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-linear",
+    "url": "https://mcp.linear.app/mcp",
+    "name": "Linear MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-stripe",
+    "url": "https://mcp.stripe.com",
+    "name": "Stripe MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-sentry",
+    "url": "https://mcp.sentry.dev/mcp",
+    "name": "Sentry MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-neon",
+    "url": "https://mcp.neon.tech/mcp",
+    "name": "Neon Postgres MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-supabase",
+    "url": "https://mcp.supabase.com/mcp",
+    "name": "Supabase MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-context7",
+    "url": "https://mcp.context7.com/mcp",
+    "name": "Context7 Docs MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "mcp-deepwiki",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "name": "DeepWiki MCP Server",
+    "category": "mcp",
+    "probe_type": "mcp_init"
+  },
+  {
+    "id": "x402-org-facilitator",
+    "url": "https://x402.org/facilitator/supported",
+    "name": "x402 Reference Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head"
+  },
+  {
+    "id": "x402-cdp-facilitator",
+    "url": "https://api.cdp.coinbase.com/platform/v2/x402/supported",
+    "name": "Coinbase CDP x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head"
+  },
+  {
+    "id": "x402-protected-weather",
+    "url": "https://www.x402.org/protected",
+    "name": "x402 Protected Demo Endpoint",
+    "category": "x402",
+    "probe_type": "x402_head"
+  },
+  {
+    "id": "x402-payai-network",
+    "url": "https://facilitator.payai.network/supported",
+    "name": "PayAI x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head"
+  },
+  {
+    "id": "checkout-stripe-api",
+    "url": "https://api.stripe.com/v1/checkout/sessions",
+    "name": "Stripe Checkout API",
+    "category": "checkout",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "checkout-shopify-storefront",
+    "url": "https://shop.app/api/health",
+    "name": "Shopify Shop Pay Edge",
+    "category": "checkout",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "checkout-lemonsqueezy",
+    "url": "https://api.lemonsqueezy.com/v1/checkouts",
+    "name": "Lemon Squeezy Checkout API",
+    "category": "checkout",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "checkout-paddle",
+    "url": "https://api.paddle.com/transactions",
+    "name": "Paddle Billing API",
+    "category": "checkout",
+    "probe_type": "http_get"
+  },
+  {
+    "id": "checkout-paypal-oauth",
+    "url": "https://api-m.paypal.com/v1/oauth2/token",
+    "name": "PayPal Checkout OAuth",
+    "category": "checkout",
+    "probe_type": "http_get"
+  }
+]
