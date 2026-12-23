@@ -9,6 +9,12 @@ import {
   insertCommunityReport,
 } from '../db/queries.js';
 import type { Category } from '../db/schema.js';
+import {
+  extractSignalFromHar,
+  HarFileSchema,
+  ingestReverseApiSignal,
+  ReverseApiSignalSchema,
+} from '../scout/reverse_api_bridge.js';
 import { createX402Middleware, type X402Options } from './x402.js';
 
 const CategoryQuerySchema = z.enum(['mcp', 'ai_api', 'x402', 'checkout']).optional();
@@ -155,6 +161,54 @@ export function createApiApp(
         id,
         status: 'pending',
         message: 'Report queued for independent scout verification.',
+      },
+      202
+    );
+  });
+
+  app.post('/api/signals/reverse-api', async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: 'Invalid JSON body' }, 400);
+    }
+
+    const harCheck = HarFileSchema.safeParse(body);
+    if (harCheck.success) {
+      const agentKey =
+        c.req.header('x-agent-key')?.trim() || 'reverse-api-engineer';
+      const { signal, skippedStatic } = extractSignalFromHar(
+        harCheck.data,
+        agentKey
+      );
+      const summary = ingestReverseApiSignal(db, signal, skippedStatic);
+      return c.json(
+        {
+          ...summary,
+          status: 'pending',
+          message:
+            'Reverse API Engineer HAR failures queued for independent scout verification.',
+        },
+        202
+      );
+    }
+
+    const signalCheck = ReverseApiSignalSchema.safeParse(body);
+    if (!signalCheck.success) {
+      return c.json(
+        { error: 'Invalid Reverse API signal or HAR payload', details: signalCheck.error.flatten() },
+        400
+      );
+    }
+
+    const summary = ingestReverseApiSignal(db, signalCheck.data);
+    return c.json(
+      {
+        ...summary,
+        status: 'pending',
+        message:
+          'Reverse API Engineer failures queued for independent scout verification.',
       },
       202
     );
