@@ -15,6 +15,7 @@ import {
   ingestReverseApiSignal,
   ReverseApiSignalSchema,
 } from '../scout/reverse_api_bridge.js';
+import { createRateLimitMiddleware } from './rate_limit.js';
 import { createX402Middleware, type X402Options } from './x402.js';
 
 const CategoryQuerySchema = z.enum(['mcp', 'ai_api', 'x402', 'checkout']).optional();
@@ -161,7 +162,16 @@ export function createApiApp(
     });
   });
 
-  app.post('/api/report', async (c) => {
+  const reportLimiter = createRateLimitMiddleware({
+    windowMs: 15 * 60_000,
+    maxRequests: 30,
+  });
+  const signupLimiter = createRateLimitMiddleware({
+    windowMs: 15 * 60_000,
+    maxRequests: 5,
+  });
+
+  app.post('/api/report', reportLimiter, async (c) => {
     let body: unknown;
     try {
       body = await c.req.json();
@@ -192,7 +202,7 @@ export function createApiApp(
     );
   });
 
-  app.post('/api/signals/reverse-api', async (c) => {
+  app.post('/api/signals/reverse-api', reportLimiter, async (c) => {
     let body: unknown;
     try {
       body = await c.req.json();
@@ -240,7 +250,7 @@ export function createApiApp(
     );
   });
 
-  app.post('/api/alerts/signup', async (c) => {
+  app.post('/api/alerts/signup', signupLimiter, async (c) => {
     let body: unknown;
     try {
       body = await c.req.json();

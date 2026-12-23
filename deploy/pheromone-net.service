@@ -1,0 +1,22 @@
+[Unit]
+Description=Pheromone-Net API & Agent Friction Index
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pheromone
+WorkingDirectory=/srv/pheromone-net
+EnvironmentFile=-/srv/pheromone-net/.env
+Environment=PORT=3000
+Environment=DB_PATH=/srv/pheromone-net/data/pheromone.db
+Environment=X402_ENFORCE=false
+ExecStart=/usr/bin/npx tsx src/server/index.ts
+Restart=on-failure
+RestartSec=5
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

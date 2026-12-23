@@ -12,7 +12,8 @@
     "scout:once": "tsx src/scout/runner.ts --once",
     "dev": "tsx watch src/server/index.ts",
     "mcp": "tsx src/server/mcp.ts",
-    "ingest:reverse-api": "tsx src/scout/reverse_api_bridge.ts"
+    "ingest:reverse-api": "tsx src/scout/reverse_api_bridge.ts",
+    "snapshot:diff": "tsx src/engine/snapshot.ts"
   },
   "keywords": [],
   "type": "module",

@@ -1,0 +1,2 @@
+# Run Pheromone-Net scout every 6 hours and archive a timestamped snapshot
+0 */6 * * * cd /srv/pheromone-net && npm run scout:once -- --snapshot >> /var/log/pheromone-scout.log 2>&1

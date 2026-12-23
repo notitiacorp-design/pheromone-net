@@ -17,6 +17,7 @@ import {
   computePheromone,
   detectSharedFailureDomains,
 } from '../engine/pheromone.js';
+import { writeSnapshot } from '../engine/snapshot.js';
 import { verifyCommunityReport } from '../engine/verify.js';
 import {
   deterministicFallbackDiagnosis,
@@ -192,11 +193,17 @@ export async function runScoutOnce(
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const once = process.argv.includes('--once');
+  const shouldSnapshot = process.argv.includes('--snapshot');
   const db = openDb();
 
   runScoutOnce(db)
     .then((summary) => {
-      console.log(JSON.stringify(summary));
+      const snapshotInfo = shouldSnapshot ? writeSnapshot(db) : null;
+      console.log(
+        JSON.stringify(
+          snapshotInfo ? { ...summary, snapshot_path: snapshotInfo.path } : summary
+        )
+      );
       db.close();
       if (once) process.exit(0);
     })
