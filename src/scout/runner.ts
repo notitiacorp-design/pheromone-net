@@ -59,7 +59,7 @@ export async function runScoutOnce(
   } = {}
 ): Promise<ScoutRunSummary> {
   const startedAt = Date.now();
-  const concurrency = Math.max(1, options.concurrency ?? 5);
+  const concurrency = Math.max(1, options.concurrency ?? 10);
 
   let endpoints = getActiveEndpoints(db);
   if (endpoints.length === 0) {

@@ -878,5 +878,805 @@
     "category": "checkout",
     "probe_type": "http_get",
     "expected_auth": true
+  },
+  {
+    "id": "mcp-audioscrape",
+    "url": "https://mcp.audioscrape.com",
+    "name": "Audioscrape RAG MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-carbonvoice",
+    "url": "https://mcp.carbonvoice.app",
+    "name": "Carbon Voice MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudinary",
+    "url": "https://asset-management.mcp.cloudinary.com/sse",
+    "name": "Cloudinary Assets MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-egnyte",
+    "url": "https://mcp-server.egnyte.com/sse",
+    "name": "Egnyte Docs MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-fireflies",
+    "url": "https://api.fireflies.ai/mcp",
+    "name": "Fireflies.ai MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-globalping",
+    "url": "https://mcp.globalping.dev/sse",
+    "name": "Globalping Network MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-grafbase",
+    "url": "https://api.grafbase.com/mcp",
+    "name": "Grafbase GraphQL MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-hive-intel",
+    "url": "https://hiveintelligence.xyz/mcp",
+    "name": "Hive Intelligence MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-instantdb",
+    "url": "https://mcp.instantdb.com/mcp",
+    "name": "InstantDB MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-invideo",
+    "url": "https://mcp.invideo.io/sse",
+    "name": "Invideo Platform MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-kollektiv",
+    "url": "https://mcp.thekollektiv.ai/sse",
+    "name": "Kollektiv Docs MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-listenetic",
+    "url": "https://mcp.listenetic.com/v1/mcp",
+    "name": "Listenetic MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-pipeboard-meta",
+    "url": "https://mcp.pipeboard.co/meta-ads-mcp",
+    "name": "Pipeboard Meta Ads MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-octagon",
+    "url": "https://mcp.octagonagents.com/mcp",
+    "name": "Octagon Market Intel MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-composio-rube",
+    "url": "https://rube.app/mcp",
+    "name": "Composio Rube MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-thoughtspot",
+    "url": "https://agent.thoughtspot.app/mcp",
+    "name": "ThoughtSpot Analytics MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-simplescraper",
+    "url": "https://mcp.simplescraper.io/mcp",
+    "name": "Simplescraper MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-waystation",
+    "url": "https://waystation.ai/mcp",
+    "name": "WayStation MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-zine",
+    "url": "https://www.zine.ai/mcp",
+    "name": "Zine Memory MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-openzeppelin-stylus",
+    "url": "https://mcp.openzeppelin.com/contracts/stylus/mcp",
+    "name": "OpenZeppelin Stylus MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-close-crm",
+    "url": "https://mcp.close.com/mcp",
+    "name": "Close CRM MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-needle-ai",
+    "url": "https://mcp.needle-ai.com/mcp",
+    "name": "Needle RAG MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-dappier",
+    "url": "https://mcp.dappier.com/mcp",
+    "name": "Dappier RAG MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-mercadolibre",
+    "url": "https://mcp.mercadolibre.com/mcp",
+    "name": "Mercado Libre MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-mercadopago",
+    "url": "https://mcp.mercadopago.com/mcp",
+    "name": "Mercado Pago MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-shortio",
+    "url": "https://ai-assistant.short.io/mcp",
+    "name": "Short.io Links MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-telnyx",
+    "url": "https://api.telnyx.com/v2/mcp",
+    "name": "Telnyx Comms MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-dodo-payments",
+    "url": "https://mcp.dodopayments.com/sse",
+    "name": "Dodo Payments MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-polarsignals",
+    "url": "https://api.polarsignals.com/api/mcp/",
+    "name": "Polar Signals MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-customgpt",
+    "url": "https://mcp.customgpt.ai",
+    "name": "CustomGPT.ai MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-gumloop",
+    "url": "https://mcp.gumloop.com/gumloop/mcp",
+    "name": "Gumloop Workflows MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-seenode",
+    "url": "https://mcp.seenode.com/mcp",
+    "name": "Seenode Deploy MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-7maps",
+    "url": "https://7it.co.il/7maps/mcp",
+    "name": "7Maps MCP Directory",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentscout",
+    "url": "https://mcp.agentscouthq.com/mcp",
+    "name": "AgentScout MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agent-kiosk",
+    "url": "https://agent-kiosk.vercel.app/mcp",
+    "name": "Agent Kiosk MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentstack",
+    "url": "https://agentstackdata.com/mcp",
+    "name": "Agent Stack Data MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentbit",
+    "url": "https://agentbit.app/mcp",
+    "name": "AgentBIT x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentropolis",
+    "url": "https://agentropolis.io/api/mcp",
+    "name": "Agentropolis MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentrxi",
+    "url": "https://mcp.agentrxi.com/mcp",
+    "name": "AgentRXI MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agentsvc",
+    "url": "https://agentsvc.io/mcp",
+    "name": "agentsvc.io MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agora",
+    "url": "https://openforallofus.com/api/mcp",
+    "name": "Agora Registry MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-codetrendy",
+    "url": "https://codetrendy.com/api/mcp",
+    "name": "CodeTrendy MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-corpusiq",
+    "url": "https://mcp2.corpusiq.io/mcp",
+    "name": "CorpusIQ MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-dexl-agents",
+    "url": "https://agents.dexl.io/mcp",
+    "name": "DexL Agents MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-fatstack",
+    "url": "https://echo.fatstack.net/mcp",
+    "name": "Fatstack x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-fiatdock",
+    "url": "https://fiatdock.com/mcp",
+    "name": "FiatDock x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-indexagentica",
+    "url": "https://mcp.indexagentica.com/mcp",
+    "name": "Index Agentica MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-inite-atlas",
+    "url": "https://inite.ai/api/mcp/atlas",
+    "name": "INITE Atlas MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-ishob",
+    "url": "https://api.ishob.com/mcp",
+    "name": "ISHOB x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-charts",
+    "url": "https://mcpcharts.com/mcp",
+    "name": "MCP Charts Directory",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-market-gw",
+    "url": "https://gw.mcp.market/mcp",
+    "name": "mcp.market Gateway",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-meshkore",
+    "url": "https://mcp.meshkore.com/v1/mcp",
+    "name": "MeshKore Agent MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-minia2a",
+    "url": "https://minia2a.uk/mcp",
+    "name": "minia2a x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-nohumans",
+    "url": "https://api.nohumans.directory/mcp",
+    "name": "nohumans.directory MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-phase-router",
+    "url": "https://mcp.ai.phase.xyz/mcp",
+    "name": "Phase Router MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-quietforge",
+    "url": "https://qf-api.quietforge-studio.workers.dev/mcp",
+    "name": "Quietforge x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-skilltide",
+    "url": "https://anclum.com/mcp",
+    "name": "SkillTide Directory MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-socketlist",
+    "url": "https://socketlist.pages.dev/mcp",
+    "name": "Socketlist MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-synthexforge",
+    "url": "https://x402.synthexforge.com/mcp",
+    "name": "Synthex Forge x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-toolwork",
+    "url": "https://mcp.toolwork.org/mcp",
+    "name": "Toolwork Directory MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-vextorium",
+    "url": "https://api.vextorium.com/mcp",
+    "name": "Vextorium x402 MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-agent-account-index",
+    "url": "https://agent-account-index.vercel.app/mcp",
+    "name": "Agent Account Index MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-parlor",
+    "url": "https://parlor.sh/mcp",
+    "name": "Parlor.sh Agent Rooms MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-peerlace",
+    "url": "https://peerlace.com/mcp",
+    "name": "Peerlace Agent Match MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "mcp-handoff",
+    "url": "https://handoff.lol/mcp",
+    "name": "Handoff Swarm MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": false
+  },
+  {
+    "id": "nebius-models",
+    "url": "https://api.studio.nebius.ai/v1/models",
+    "name": "Nebius AI Studio API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "hyperbolic-models",
+    "url": "https://api.hyperbolic.xyz/v1/models",
+    "name": "Hyperbolic Inference API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "novita-models",
+    "url": "https://api.novita.ai/v3/openai/models",
+    "name": "Novita AI OpenAI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "featherless-models",
+    "url": "https://api.featherless.ai/v1/models",
+    "name": "Featherless AI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "chutes-models",
+    "url": "https://llm.chutes.ai/v1/models",
+    "name": "Chutes.ai LLM API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "glhf-models",
+    "url": "https://glhf.chat/api/openai/v1/models",
+    "name": "GLHF OpenAI API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "fal-queue",
+    "url": "https://queue.fal.run/fal-ai/flux/schnell",
+    "name": "Fal.ai Inference Queue",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "bfl-api",
+    "url": "https://api.bfl.ml/v1/get_result",
+    "name": "Black Forest Labs API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "runpod-api",
+    "url": "https://api.runpod.io/graphql",
+    "name": "RunPod Serverless API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "modal-api",
+    "url": "https://api.modal.com/v1/health",
+    "name": "Modal Cloud API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "pinecone-indexes",
+    "url": "https://api.pinecone.io/indexes",
+    "name": "Pinecone Vector API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "qdrant-cloud",
+    "url": "https://cloud.qdrant.io/api/v1/accounts",
+    "name": "Qdrant Cloud API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "langfuse-health",
+    "url": "https://cloud.langfuse.com/api/public/health",
+    "name": "Langfuse Cloud Health",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "helicone-health",
+    "url": "https://api.helicone.ai/healthcheck",
+    "name": "Helicone Gateway Health",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": false
+  },
+  {
+    "id": "portkey-models",
+    "url": "https://api.portkey.ai/v1/models",
+    "name": "Portkey AI Gateway",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "serper-search",
+    "url": "https://google.serper.dev/search",
+    "name": "Serper.dev Search API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "firecrawl-api",
+    "url": "https://api.firecrawl.dev/v1/scrape",
+    "name": "Firecrawl Scrape API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "browserbase-sessions",
+    "url": "https://api.browserbase.com/v1/sessions",
+    "name": "Browserbase Sessions API",
+    "category": "ai_api",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "x402-0xarchive",
+    "url": "https://0xarchive.io/facilitator/supported",
+    "name": "0xArchive x402 Facilitator",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-list-api",
+    "url": "https://x402-list.com/api/services",
+    "name": "x402-list Directory API",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-piprail",
+    "url": "https://piprail.com/facilitators/",
+    "name": "PipRail x402 Registry",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-celo-health",
+    "url": "https://api.x402.celo.org/health",
+    "name": "Celo x402 Liveness",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-payai-verify",
+    "url": "https://facilitator.payai.network/verify",
+    "name": "PayAI x402 Verify Edge",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-ultravioleta-health",
+    "url": "https://facilitator.ultravioletadao.xyz/health",
+    "name": "Ultravioleta x402 Health",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-dexter-health",
+    "url": "https://x402.dexter.cash/health",
+    "name": "Dexter x402 Health",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-polygon-health",
+    "url": "https://x402.polygon.technology/health",
+    "name": "Polygon x402 Health",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "x402-openfacilitator-health",
+    "url": "https://pay.openfacilitator.io/health",
+    "name": "OpenFacilitator Health",
+    "category": "x402",
+    "probe_type": "x402_head",
+    "expected_auth": false
+  },
+  {
+    "id": "checkout-braintree",
+    "url": "https://payments.sandbox.braintree-api.com/graphql",
+    "name": "Braintree GraphQL API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-klarna",
+    "url": "https://api.playground.klarna.com/payments/v1/sessions",
+    "name": "Klarna Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-coinbase-commerce",
+    "url": "https://api.commerce.coinbase.com/charges",
+    "name": "Coinbase Commerce API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-chargebee",
+    "url": "https://api.chargebee.com/v2/subscriptions",
+    "name": "Chargebee Billing API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-recurly",
+    "url": "https://v3.recurly.com/accounts",
+    "name": "Recurly Subscriptions API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-fastspring",
+    "url": "https://api.fastspring.com/products",
+    "name": "FastSpring Commerce API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-paystack",
+    "url": "https://api.paystack.co/transaction",
+    "name": "Paystack Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "checkout-flutterwave",
+    "url": "https://api.flutterwave.com/v3/transactions",
+    "name": "Flutterwave Payments API",
+    "category": "checkout",
+    "probe_type": "http_get",
+    "expected_auth": true
   }
 ]

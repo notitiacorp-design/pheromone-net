@@ -168,7 +168,7 @@ const SCRIPT_3D = `
       uniform float uTime;
       uniform float uDecay;
       uniform int uPeakCount;
-      uniform vec4 uPeaks[16];
+      uniform vec4 uPeaks[48];
 
       out float vHeight;
       out vec3 vWorldPos;
@@ -176,7 +176,7 @@ const SCRIPT_3D = `
 
       float evalField(vec2 p) {
         float h = 0.0;
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < 48; i++) {
           if (i >= uPeakCount) break;
           vec2 d = p - uPeaks[i].xy;
           float r2 = dot(d, d);
@@ -398,7 +398,7 @@ const SCRIPT_3D = `
       };
       return items
         .filter((it) => it.friction_score > 0)
-        .slice(0, 16)
+        .slice(0, 48)
         .map((it) => {
           const q = quadrants[it.category] || { sx: 1, sz: 1 };
           const key = it.shared_domain_group ? it.shared_domain_group + ':' + it.endpoint_id : it.endpoint_id;
@@ -507,8 +507,8 @@ const SCRIPT_3D = `
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.BLEND);
 
-      const peakArr = new Float32Array(16 * 4);
-      activePeaks.slice(0, 16).forEach((p, i) => {
+      const peakArr = new Float32Array(48 * 4);
+      activePeaks.slice(0, 48).forEach((p, i) => {
         peakArr[i * 4 + 0] = p.x;
         peakArr[i * 4 + 1] = p.z;
         peakArr[i * 4 + 2] = Math.min(2.6, (p.score / 35.0) * 2.15);
@@ -520,7 +520,7 @@ const SCRIPT_3D = `
       gl.uniformMatrix4fv(uTViewProj, false, vp);
       gl.uniform1f(uTTime, t);
       gl.uniform1f(uTDecay, decay);
-      gl.uniform1i(uTPeakCount, Math.min(16, activePeaks.length));
+      gl.uniform1i(uTPeakCount, Math.min(48, activePeaks.length));
       gl.uniform4fv(uTPeaks, peakArr);
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_INT, 0);
 
