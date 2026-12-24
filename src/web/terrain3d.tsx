@@ -147,6 +147,9 @@ const STYLES_3D = `
     border-radius: 99px;
     background: linear-gradient(90deg, #062816 0%, #43F58C 35%, #f5b841 68%, #ff4d4f 92%, #ffffff 100%);
   }
+  body.embedded .hud-top { top: 8px; left: 8px; right: 8px; }
+  body.embedded .hud-bottom { bottom: 8px; left: 8px; max-width: 340px; }
+  body.embedded .hide-embed { display: none !important; }
 `;
 
 const SCRIPT_3D = `
@@ -420,16 +423,171 @@ const SCRIPT_3D = `
         });
     }
 
+    const isEmbedded = new URLSearchParams(window.location.search).get('embed') === '1';
+    if (isEmbedded) document.body.classList.add('embedded');
+
     let allPeaks = [];
     let activePeaks = [];
     let projectedLabels = [];
     let totalEndpoints = 0;
     let activeCat = 'all';
-    let labelMode = 'auto';
+    let labelMode = isEmbedded ? 'auto' : 'auto';
+    let showAnts = true;
     let decayHours = 0;
     let autoOrbit = true;
-    let yaw = 0.65, pitch = 0.58, radius = 11.2;
+    let yaw = 0.65, pitch = 0.56, radius = isEmbedded ? 10.6 : 11.2;
     let dragging = false, lastX = 0, lastY = 0;
+
+    // --- Autonomous Scout Ant Swarm (stigmergic agents dodging friction peaks) ---
+    const ANT_COUNT = 22;
+    const ants = Array.from({ length: ANT_COUNT }, (_, i) => {
+      const angle = (i / ANT_COUNT) * Math.PI * 2 + Math.random() * 0.4;
+      const r = 1.4 + Math.random() * 3.4;
+      return {
+        x: Math.cos(angle) * r,
+        z: Math.sin(angle) * r,
+        heading: angle + Math.PI * 0.5,
+        speed: 0.018 + Math.random() * 0.014,
+        phase: Math.random() * Math.PI * 2,
+        alert: 0,
+        trail: []
+      };
+    });
+
+    function sampleFieldCpu(x, z, decay, t) {
+      let h = 0;
+      let gx = 0;
+      let gz = 0;
+      const count = Math.min(48, activePeaks.length);
+      for (let i = 0; i < count; i++) {
+        const p = activePeaks[i];
+        const dx = x - p.x;
+        const dz = z - p.z;
+        const r2 = dx * dx + dz * dz;
+        const inv = 1.0 / (2.0 * p.sigma * p.sigma);
+        const amp = Math.min(2.6, (p.score / 35.0) * 2.0) * decay;
+        const e = amp * Math.exp(-r2 * inv);
+        h += e;
+        gx += -2.0 * dx * inv * e;
+        gz += -2.0 * dz * inv * e;
+      }
+      h += 0.025 * Math.sin(x * 2.4 + t * 0.7) * Math.cos(z * 2.4 - t * 0.5);
+      return { h: Math.max(0, h), gx, gz };
+    }
+
+    function updateAndDrawAnts(vp, w, h, decay, t) {
+      if (!showAnts) return;
+      for (const ant of ants) {
+        const field = sampleFieldCpu(ant.x, ant.z, decay, t);
+        const gradMag = Math.hypot(field.gx, field.gz);
+
+        // Repulsive stigmergic steering: ants steer away from high-friction pheromone peaks
+        if (field.h > 0.32 && gradMag > 0.05) {
+          const fleeAngle = Math.atan2(-field.gz, -field.gx);
+          let diff = fleeAngle - ant.heading;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          ant.heading += diff * 0.16;
+          ant.alert = Math.min(1, ant.alert + 0.18);
+        } else {
+          ant.heading += (Math.sin(t * 1.3 + ant.phase) * 0.035);
+          ant.alert = Math.max(0, ant.alert - 0.04);
+        }
+
+        // Soft arena boundary pull back toward center
+        const distCenter = Math.hypot(ant.x, ant.z);
+        if (distCenter > 4.6) {
+          const homeAngle = Math.atan2(-ant.z, -ant.x);
+          let diff = homeAngle - ant.heading;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          ant.heading += diff * 0.14;
+        }
+
+        const step = ant.speed * (1 + ant.alert * 0.65);
+        ant.x += Math.cos(ant.heading) * step;
+        ant.z += Math.sin(ant.heading) * step;
+
+        const posH = sampleFieldCpu(ant.x, ant.z, decay, t).h + 0.05;
+        ant.trail.push({ x: ant.x, y: posH, z: ant.z });
+        if (ant.trail.length > 18) ant.trail.shift();
+
+        // Draw luminous pheromone trail behind each ant
+        if (ant.trail.length > 2) {
+          lctx.beginPath();
+          let started = false;
+          for (let i = 0; i < ant.trail.length; i++) {
+            const tp = ant.trail[i];
+            const sp = projectPoint(vp, tp.x, tp.y, tp.z, w, h);
+            if (!sp) continue;
+            if (!started) { lctx.moveTo(sp.sx, sp.sy); started = true; }
+            else lctx.lineTo(sp.sx, sp.sy);
+          }
+          lctx.strokeStyle = ant.alert > 0.35
+            ? 'rgba(245, 184, 65, 0.42)'
+            : 'rgba(67, 245, 140, 0.32)';
+          lctx.lineWidth = 1.4;
+          lctx.stroke();
+        }
+
+        // Project ant head & tail for 2D orientation on screen
+        const pNow = projectPoint(vp, ant.x, posH, ant.z, w, h);
+        const pFwd = projectPoint(
+          vp,
+          ant.x + Math.cos(ant.heading) * 0.18,
+          posH,
+          ant.z + Math.sin(ant.heading) * 0.18,
+          w,
+          h
+        );
+        if (!pNow || !pFwd) continue;
+        if (pNow.sx < -20 || pNow.sx > w + 20 || pNow.sy < -20 || pNow.sy > h + 20) continue;
+
+        const screenAngle = Math.atan2(pFwd.sy - pNow.sy, pFwd.sx - pNow.sx);
+        const legSwing = Math.sin(t * 16 + ant.phase) * 1.8;
+        const bodyCol = ant.alert > 0.35 ? '#f5b841' : '#43F58C';
+
+        lctx.save();
+        lctx.translate(pNow.sx, pNow.sy);
+        lctx.rotate(screenAngle);
+
+        // Glow halo
+        lctx.shadowColor = bodyCol;
+        lctx.shadowBlur = ant.alert > 0.35 ? 10 : 7;
+
+        // 3 pairs of animated legs
+        lctx.strokeStyle = bodyCol;
+        lctx.lineWidth = 1;
+        for (let k = -1; k <= 1; k++) {
+          const lx = k * 2.6;
+          const sw = k % 2 === 0 ? legSwing : -legSwing;
+          lctx.beginPath();
+          lctx.moveTo(lx, 0);
+          lctx.lineTo(lx + sw * 0.6, -5.2);
+          lctx.moveTo(lx, 0);
+          lctx.lineTo(lx - sw * 0.6, 5.2);
+          lctx.stroke();
+        }
+
+        // Abdomen, thorax, head (stylized glowing cyber-ant)
+        lctx.fillStyle = bodyCol;
+        lctx.beginPath();
+        lctx.ellipse(-4.4, 0, 2.7, 1.9, 0, 0, Math.PI * 2); // abdomen
+        lctx.ellipse(0, 0, 2.0, 1.4, 0, 0, Math.PI * 2);    // thorax
+        lctx.ellipse(3.6, 0, 1.8, 1.5, 0, 0, Math.PI * 2);  // head
+        lctx.fill();
+
+        // Antennae
+        lctx.beginPath();
+        lctx.moveTo(4.8, -0.8);
+        lctx.lineTo(7.4, -3.2);
+        lctx.moveTo(4.8, 0.8);
+        lctx.lineTo(7.4, 3.2);
+        lctx.stroke();
+
+        lctx.restore();
+      }
+    }
 
     function rebuildParticles() {
       const data = new Float32Array(PARTICLE_COUNT * 4);
@@ -453,7 +611,7 @@ const SCRIPT_3D = `
       document.getElementById('kpi-max').textContent = maxScore.toFixed(1);
       document.getElementById('kpi-t').textContent = decayHours + 'h';
       document.getElementById('sub-count').textContent =
-        'Live WebGL2 Field · ' + totalEndpoints + ' endpoints';
+        'Live WebGL2 Swarm · ' + totalEndpoints + ' endpoints · ' + ANT_COUNT + ' fourmis';
     }
 
     function applyFilter() {
@@ -543,6 +701,8 @@ const SCRIPT_3D = `
       gl.depthMask(true);
 
       lctx.clearRect(0, 0, w, h);
+      updateAndDrawAnts(vp, w, h, decay, t);
+
       projectedLabels = [];
       if (labelMode !== 'off') {
         lctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -631,6 +791,14 @@ const SCRIPT_3D = `
       labelsBtn.textContent = 'LABELS: ' + labelMode.toUpperCase();
     });
 
+    const antsBtn = document.getElementById('ants-btn');
+    if (antsBtn) {
+      antsBtn.addEventListener('click', () => {
+        showAnts = !showAnts;
+        antsBtn.textContent = 'ANTS: ' + (showAnts ? 'ON' : 'OFF');
+      });
+    }
+
     const orbitBtn = document.getElementById('orbit-btn');
     orbitBtn.addEventListener('click', () => {
       autoOrbit = !autoOrbit;
@@ -650,7 +818,7 @@ export const PheromoneTerrain3DPage: FC = () => (
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Pheromone-Net — 3D Live Field</title>
+      <title>Pheromone-Net — 3D Live Swarm</title>
       <link rel="icon" type="image/jpeg" href="/icon.jpg" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -669,9 +837,9 @@ export const PheromoneTerrain3DPage: FC = () => (
           <div>
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="dot" />
-              <span class="title">PHEROMONE-NET // 3D</span>
+              <span class="title">PHEROMONE-NET // 3D SWARM</span>
             </div>
-            <div id="sub-count" class="sub">Live WebGL2 Field · chargement...</div>
+            <div id="sub-count" class="sub">Live WebGL2 Swarm · chargement...</div>
           </div>
           <div class="kpis">
             <div>
@@ -699,9 +867,10 @@ export const PheromoneTerrain3DPage: FC = () => (
             <span>½-vie</span>
             <input id="decay-slider" type="range" min="0" max="48" step="0.5" value="0" />
           </label>
+          <button id="ants-btn" class="btn" type="button" style="color:#43F58C;">ANTS: ON</button>
           <button id="labels-btn" class="btn" type="button" style="color:#43F58C;">LABELS: AUTO</button>
           <button id="orbit-btn" class="btn" type="button" style="color:#43F58C;">ORBIT: ON</button>
-          <a class="btn" href="/">← Index</a>
+          <a class="btn hide-embed" href="/">← Index</a>
         </div>
       </div>
 
@@ -711,7 +880,7 @@ export const PheromoneTerrain3DPage: FC = () => (
           <div class="ramp" />
         </div>
         <div id="proof-line" style="color:#E6F2EB;word-break:break-word;">
-          Survole un pic pour voir la preuve HTTP/erreur brute · Glisser : pivoter
+          Les fourmis-agents détectent et contournent les pics chauds · Survole un pic pour la preuve HTTP brute
         </div>
       </div>
 
