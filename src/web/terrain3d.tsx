@@ -143,12 +143,32 @@ const STYLES_3D = `
   }
   .ramp {
     flex: 1;
-    height: 8px;
+    height: 7px;
     border-radius: 99px;
     background: linear-gradient(90deg, #062816 0%, #43F58C 35%, #f5b841 68%, #ff4d4f 92%, #ffffff 100%);
   }
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .lg-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
   body.embedded .hud-top { top: 8px; left: 8px; right: 8px; }
-  body.embedded .hud-bottom { bottom: 8px; left: 8px; max-width: 340px; }
+  body.embedded .hud-bottom { bottom: 8px; left: 8px; max-width: 390px; }
   body.embedded .hide-embed { display: none !important; }
 `;
 
@@ -611,7 +631,7 @@ const SCRIPT_3D = `
       document.getElementById('kpi-max').textContent = maxScore.toFixed(1);
       document.getElementById('kpi-t').textContent = decayHours + 'h';
       document.getElementById('sub-count').textContent =
-        'Live WebGL2 Swarm · ' + totalEndpoints + ' endpoints · ' + ANT_COUNT + ' fourmis';
+        'Live Agent Routing · ' + totalEndpoints + ' endpoints · ' + ANT_COUNT + ' agents';
     }
 
     function applyFilter() {
@@ -795,7 +815,7 @@ const SCRIPT_3D = `
     if (antsBtn) {
       antsBtn.addEventListener('click', () => {
         showAnts = !showAnts;
-        antsBtn.textContent = 'ANTS: ' + (showAnts ? 'ON' : 'OFF');
+        antsBtn.textContent = 'AGENTS: ' + (showAnts ? 'ON' : 'OFF');
       });
     }
 
@@ -818,7 +838,7 @@ export const PheromoneTerrain3DPage: FC = () => (
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Pheromone-Net — 3D Live Swarm</title>
+      <title>Pheromone-Net — 3D Agent Friction Map</title>
       <link rel="icon" type="image/jpeg" href="/icon.jpg" />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -837,21 +857,21 @@ export const PheromoneTerrain3DPage: FC = () => (
           <div>
             <div style="display:flex;align-items:center;gap:6px;">
               <span class="dot" />
-              <span class="title">PHEROMONE-NET // 3D SWARM</span>
+              <span class="title">PHEROMONE-NET // FRICTION MAP</span>
             </div>
-            <div id="sub-count" class="sub">Live WebGL2 Swarm · chargement...</div>
+            <div id="sub-count" class="sub">Live Agent Routing · chargement...</div>
           </div>
           <div class="kpis">
             <div>
-              <div class="kpi-lbl">Actifs</div>
+              <div class="kpi-lbl">Incidents</div>
               <div id="kpi-hot" class="kpi-val" style="color:#ff4d4f;">—</div>
             </div>
             <div>
-              <div class="kpi-lbl">Pic</div>
+              <div class="kpi-lbl">Score max</div>
               <div id="kpi-max" class="kpi-val" style="color:#f5b841;">—</div>
             </div>
             <div>
-              <div class="kpi-lbl">t</div>
+              <div class="kpi-lbl">Decay</div>
               <div id="kpi-t" class="kpi-val" style="color:#43F58C;">0h</div>
             </div>
           </div>
@@ -864,10 +884,10 @@ export const PheromoneTerrain3DPage: FC = () => (
           <button data-cat="x402" class="btn cat-btn" type="button">x402</button>
           <button data-cat="checkout" class="btn cat-btn" type="button">PAY</button>
           <label class="slider-lbl">
-            <span>½-vie</span>
+            <span>Decay 12h</span>
             <input id="decay-slider" type="range" min="0" max="48" step="0.5" value="0" />
           </label>
-          <button id="ants-btn" class="btn" type="button" style="color:#43F58C;">ANTS: ON</button>
+          <button id="ants-btn" class="btn" type="button" style="color:#43F58C;">AGENTS: ON</button>
           <button id="labels-btn" class="btn" type="button" style="color:#43F58C;">LABELS: AUTO</button>
           <button id="orbit-btn" class="btn" type="button" style="color:#43F58C;">ORBIT: ON</button>
           <a class="btn hide-embed" href="/">← Index</a>
@@ -876,11 +896,19 @@ export const PheromoneTerrain3DPage: FC = () => (
 
       <div class="hud-panel hud-bottom">
         <div class="ramp-row">
-          <span style="font-size:10px;text-transform:uppercase;color:#8aa395;">Phéromone</span>
+          <span style="font-size:10px;text-transform:uppercase;color:#8aa395;">Friction</span>
           <div class="ramp" />
+          <span style="font-size:10px;color:#8aa395;">0 → 100</span>
+        </div>
+        <div class="legend-grid">
+          <span class="lg-item"><span class="lg-dot" style="background:#43F58C;" />Clear (0–19)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#f5b841;" />Caution (20–49)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#ff4d4f;" />Avoid (50+)</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#43F58C;box-shadow:0 0 6px #43F58C;" />Agent OK</span>
+          <span class="lg-item"><span class="lg-dot" style="background:#f5b841;box-shadow:0 0 6px #f5b841;" />Agent rerouté</span>
         </div>
         <div id="proof-line" style="color:#E6F2EB;word-break:break-word;">
-          Les fourmis-agents détectent et contournent les pics chauds · Survole un pic pour la preuve HTTP brute
+          Survole un pic pour afficher la preuve HTTP / réseau brute
         </div>
       </div>
 
