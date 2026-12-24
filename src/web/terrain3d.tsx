@@ -145,7 +145,7 @@ const STYLES_3D = `
     flex: 1;
     height: 7px;
     border-radius: 99px;
-    background: linear-gradient(90deg, #062816 0%, #43F58C 35%, #f5b841 68%, #ff4d4f 92%, #ffffff 100%);
+    background: linear-gradient(90deg, #062816 0%, #43F58C 19%, #f5b841 20%, #f5b841 49%, #ff4d4f 50%, #ff4d4f 85%, #ffffff 100%);
   }
   .legend-grid {
     display: flex;
@@ -203,10 +203,11 @@ const SCRIPT_3D = `
           if (i >= uPeakCount) break;
           vec2 d = p - uPeaks[i].xy;
           float r2 = dot(d, d);
-          float pulse = 1.0 + 0.04 * sin(uTime * 2.2 + float(i) * 1.3);
-          h += uPeaks[i].z * uDecay * pulse * exp(-r2 * uPeaks[i].w);
+          float pulse = 1.0 + 0.03 * sin(uTime * 2.2 + float(i) * 1.3);
+          float val = uPeaks[i].z * uDecay * pulse * exp(-r2 * uPeaks[i].w);
+          h = max(h, val);
         }
-        h += 0.03 * sin(p.x * 2.4 + uTime * 0.7) * cos(p.y * 2.4 - uTime * 0.5);
+        h += 0.02 * sin(p.x * 2.4 + uTime * 0.7) * cos(p.y * 2.4 - uTime * 0.5);
         return max(0.0, h);
       }
 
@@ -230,30 +231,32 @@ const SCRIPT_3D = `
       out vec4 fragColor;
 
       vec3 heatRamp(float t) {
-        vec3 c0 = vec3(0.015, 0.055, 0.035);
-        vec3 c1 = vec3(0.078, 0.302, 0.172);
-        vec3 c2 = vec3(0.263, 0.961, 0.549);
-        vec3 c3 = vec3(0.961, 0.722, 0.255);
-        vec3 c4 = vec3(1.000, 0.302, 0.310);
-        vec3 c5 = vec3(1.000, 0.940, 0.900);
-        if (t < 0.18) return mix(c0, c1, t / 0.18);
-        if (t < 0.42) return mix(c1, c2, (t - 0.18) / 0.24);
-        if (t < 0.70) return mix(c2, c3, (t - 0.42) / 0.28);
-        if (t < 0.92) return mix(c3, c4, (t - 0.70) / 0.22);
-        return mix(c4, c5, clamp((t - 0.92) / 0.08, 0.0, 1.0));
+        vec3 cFloor = vec3(0.015, 0.055, 0.035);  // 0: flat dark floor
+        vec3 cHal   = vec3(0.078, 0.302, 0.172);  // #144D2C halation
+        vec3 cClear = vec3(0.263, 0.961, 0.549);  // #43F58C Clear (0-19)
+        vec3 cCaut  = vec3(0.961, 0.722, 0.255);  // #f5b841 Caution (20-49)
+        vec3 cAvoid = vec3(1.000, 0.302, 0.310);  // #ff4d4f Avoid (50+)
+        vec3 cCrit  = vec3(1.000, 0.940, 0.900);  // hot core (85-100)
+        if (t < 0.06) return mix(cFloor, cHal, t / 0.06);
+        if (t < 0.19) return mix(cHal, cClear, (t - 0.06) / 0.13);
+        if (t < 0.24) return mix(cClear, cCaut, (t - 0.19) / 0.05);
+        if (t < 0.48) return cCaut;
+        if (t < 0.54) return mix(cCaut, cAvoid, (t - 0.48) / 0.06);
+        if (t < 0.85) return cAvoid;
+        return mix(cAvoid, cCrit, clamp((t - 0.85) / 0.15, 0.0, 1.0));
       }
 
       void main() {
         float t = clamp(vHeight / 2.6, 0.0, 1.0);
         vec3 baseCol = heatRamp(t);
         vec3 lightDir = normalize(vec3(0.5, 0.9, 0.4));
-        float diff = max(dot(normalize(vNormal), lightDir), 0.18);
+        float diff = max(dot(normalize(vNormal), lightDir), 0.20);
         vec3 col = baseCol * (0.45 + 0.75 * diff);
 
         float contourFreq = 7.0;
         float cFrac = abs(fract(vHeight * contourFreq - 0.5) - 0.5) / max(0.001, fwidth(vHeight * contourFreq));
         float contourLine = 1.0 - smoothstep(0.0, 1.35, cFrac);
-        col += baseCol * contourLine * (0.35 + 0.85 * t);
+        col += baseCol * contourLine * (0.35 + 0.80 * t);
 
         vec2 fw = max(fwidth(vWorldPos.xz), vec2(0.001));
         vec2 g = abs(fract(vWorldPos.xz - 0.5) - 0.5) / fw;
@@ -278,14 +281,14 @@ const SCRIPT_3D = `
 
       void main() {
         float life = fract(aSeed.z + uTime * 0.18);
-        float h = (0.3 + life * 2.4) * aSeed.w * uDecay;
+        float h = (0.25 + life * 2.1) * max(0.15, aSeed.w) * uDecay;
         float swirl = uTime * 1.4 + aSeed.z * 6.2831;
-        vec2 offset = vec2(cos(swirl), sin(swirl)) * (0.12 + life * 0.35);
+        vec2 offset = vec2(cos(swirl), sin(swirl)) * (0.10 + life * 0.30);
         vec3 pos = vec3(aSeed.x + offset.x, h, aSeed.y + offset.y);
-        vAlpha = sin(life * 3.14159) * clamp(uDecay * 1.3, 0.0, 1.0) * step(0.05, aSeed.w);
+        vAlpha = sin(life * 3.14159) * clamp(uDecay * 1.3, 0.0, 1.0) * step(0.02, aSeed.w);
         vHeat = aSeed.w * uDecay;
         gl_Position = uViewProj * vec4(pos, 1.0);
-        gl_PointSize = mix(2.0, 5.5, aSeed.w) * (1.0 - life * 0.45);
+        gl_PointSize = mix(2.2, 5.5, clamp(aSeed.w, 0.0, 1.0)) * (1.0 - life * 0.40);
       }
     \`;
 
@@ -300,7 +303,9 @@ const SCRIPT_3D = `
         float d = length(c);
         if (d > 0.5) discard;
         float glow = smoothstep(0.5, 0.0, d);
-        vec3 col = mix(vec3(0.263, 0.961, 0.549), vec3(1.0, 0.42, 0.32), clamp(vHeat, 0.0, 1.0));
+        vec3 col = vHeat >= 0.50
+          ? vec3(1.0, 0.302, 0.310)
+          : (vHeat >= 0.20 ? vec3(0.961, 0.722, 0.255) : vec3(0.263, 0.961, 0.549));
         fragColor = vec4(col, glow * vAlpha * 0.85);
       }
     \`;
@@ -446,16 +451,19 @@ const SCRIPT_3D = `
     const isEmbedded = new URLSearchParams(window.location.search).get('embed') === '1';
     if (isEmbedded) document.body.classList.add('embedded');
 
+    const MAX_HEIGHT = 2.6;
+    const DEFAULT_RADIUS = isEmbedded ? 10.6 : 11.2;
+
     let allPeaks = [];
     let activePeaks = [];
     let projectedLabels = [];
     let totalEndpoints = 0;
     let activeCat = 'all';
-    let labelMode = isEmbedded ? 'auto' : 'auto';
+    let labelMode = 'auto';
     let showAnts = true;
     let decayHours = 0;
     let autoOrbit = true;
-    let yaw = 0.65, pitch = 0.56, radius = isEmbedded ? 10.6 : 11.2;
+    let yaw = 0.65, pitch = 0.56, radius = DEFAULT_RADIUS;
     let dragging = false, lastX = 0, lastY = 0;
 
     // --- Autonomous Scout Ant Swarm (stigmergic agents dodging friction peaks) ---
@@ -485,13 +493,15 @@ const SCRIPT_3D = `
         const dz = z - p.z;
         const r2 = dx * dx + dz * dz;
         const inv = 1.0 / (2.0 * p.sigma * p.sigma);
-        const amp = Math.min(2.6, (p.score / 35.0) * 2.0) * decay;
+        const amp = Math.min(MAX_HEIGHT, (p.score / 100.0) * MAX_HEIGHT) * decay;
         const e = amp * Math.exp(-r2 * inv);
-        h += e;
-        gx += -2.0 * dx * inv * e;
-        gz += -2.0 * dz * inv * e;
+        if (e > h) {
+          h = e;
+          gx = -2.0 * dx * inv * e;
+          gz = -2.0 * dz * inv * e;
+        }
       }
-      h += 0.025 * Math.sin(x * 2.4 + t * 0.7) * Math.cos(z * 2.4 - t * 0.5);
+      h += 0.02 * Math.sin(x * 2.4 + t * 0.7) * Math.cos(z * 2.4 - t * 0.5);
       return { h: Math.max(0, h), gx, gz };
     }
 
@@ -501,8 +511,8 @@ const SCRIPT_3D = `
         const field = sampleFieldCpu(ant.x, ant.z, decay, t);
         const gradMag = Math.hypot(field.gx, field.gz);
 
-        // Repulsive stigmergic steering: ants steer away from high-friction pheromone peaks
-        if (field.h > 0.32 && gradMag > 0.05) {
+        // Repulsive stigmergic steering: ants steer away from friction peaks (>= ~12/100)
+        if (field.h > 0.30 && gradMag > 0.04) {
           const fleeAngle = Math.atan2(-field.gz, -field.gx);
           let diff = fleeAngle - ant.heading;
           while (diff > Math.PI) diff -= Math.PI * 2;
@@ -617,7 +627,7 @@ const SCRIPT_3D = `
           data[i * 4 + 0] = p.x;
           data[i * 4 + 1] = p.z;
           data[i * 4 + 2] = Math.random();
-          data[i * 4 + 3] = Math.min(1.0, p.score / 35.0);
+          data[i * 4 + 3] = Math.min(1.0, p.score / 100.0);
         }
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, pbo);
@@ -696,7 +706,7 @@ const SCRIPT_3D = `
       activePeaks.slice(0, 48).forEach((p, i) => {
         peakArr[i * 4 + 0] = p.x;
         peakArr[i * 4 + 1] = p.z;
-        peakArr[i * 4 + 2] = Math.min(2.6, (p.score / 35.0) * 2.0);
+        peakArr[i * 4 + 2] = Math.min(MAX_HEIGHT, (p.score / 100.0) * MAX_HEIGHT);
         peakArr[i * 4 + 3] = 1.0 / (2.0 * p.sigma * p.sigma);
       });
 
@@ -728,11 +738,11 @@ const SCRIPT_3D = `
         lctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
         const placed = [];
         activePeaks.forEach((p) => {
-          const peakH = Math.min(2.6, (p.score / 35.0) * 2.0) * decay + 0.35;
+          const peakH = Math.min(MAX_HEIGHT, (p.score / 100.0) * MAX_HEIGHT) * decay + 0.30;
           const pt = projectPoint(vp, p.x, peakH, p.z, w, h);
           if (!pt || pt.sx < 20 || pt.sx > w - 20 || pt.sy < 54 || pt.sy > h - 54) return;
-          const scoreNow = (p.score * decay).toFixed(1);
-          const label = p.name + ' [' + p.statusTag + '] · ' + scoreNow;
+          const scoreNow = p.score * decay;
+          const label = p.name + ' [' + p.statusTag + '] · ' + scoreNow.toFixed(1);
           const tw = lctx.measureText(label).width;
           const box = { x1: pt.sx - tw / 2 - 5, y1: pt.sy - 15, x2: pt.sx + tw / 2 + 5, y2: pt.sy + 1 };
           projectedLabels.push({ p, x: pt.sx, y: pt.sy });
@@ -746,7 +756,10 @@ const SCRIPT_3D = `
           }
 
           lctx.fillStyle = 'rgba(2, 6, 4, 0.78)';
-          lctx.strokeStyle = Number(scoreNow) >= 25 ? 'rgba(255,77,79,0.6)' : 'rgba(67,245,140,0.45)';
+          lctx.strokeStyle =
+            scoreNow >= 50
+              ? 'rgba(255,77,79,0.70)'
+              : (scoreNow >= 20 ? 'rgba(245,184,65,0.60)' : 'rgba(67,245,140,0.45)');
           lctx.lineWidth = 1;
           lctx.beginPath();
           lctx.roundRect(box.x1, box.y1, tw + 10, 16, 4);
@@ -786,7 +799,7 @@ const SCRIPT_3D = `
       }
     });
     glCanvas.addEventListener('pointerup', () => { dragging = false; });
-    glCanvas.addEventListener('dblclick', () => { yaw = 0.65; pitch = 0.58; radius = 11.2; });
+    glCanvas.addEventListener('dblclick', () => { yaw = 0.65; pitch = 0.56; radius = DEFAULT_RADIUS; });
     glCanvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       radius = Math.max(5.5, Math.min(19.0, radius + e.deltaY * 0.008));
