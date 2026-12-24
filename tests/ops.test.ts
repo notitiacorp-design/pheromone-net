@@ -182,6 +182,12 @@ describe('Ops guardrails: rate limiting and snapshot diffs', () => {
       else process.env.PUBLIC_BASE_URL = prevBase;
     }
 
+    const terrainRes = await app.request('/3d');
+    expect(terrainRes.status).toBe(200);
+    const terrainHtml = await terrainRes.text();
+    expect(terrainHtml).toContain('id="gl-canvas"');
+    expect(terrainHtml).toContain("fetch('/api/index')");
+
     db.close();
   });
 });

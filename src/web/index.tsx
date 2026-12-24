@@ -460,6 +460,9 @@ export const AgentFrictionIndexPage: FC<{
               </div>
             </div>
             <div>
+              <a class="btn" href="/3d">
+                Vue 3D Live
+              </a>
               <a class="btn btn-secondary" href="/api/report/weekly.md">
                 Rapport hebdo (.md)
               </a>

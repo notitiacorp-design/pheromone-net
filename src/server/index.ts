@@ -8,6 +8,7 @@ import { openDb } from '../db/schema.js';
 import { seedEndpoints } from '../db/seed.js';
 import { createApiApp } from './api.js';
 import { renderAgentFrictionIndex } from '../web/index.js';
+import { renderPheromoneTerrain3D } from '../web/terrain3d.js';
 
 const STATIC_ASSETS: Record<string, { file: string; contentType: string }> = {
   '/logo.webp': { file: 'public/logo.webp', contentType: 'image/webp' },
@@ -46,6 +47,10 @@ export function createServerApp(db: Database.Database) {
       }
     }
     return c.html(renderAgentFrictionIndex(entries, { publicBaseUrl }));
+  });
+
+  app.get('/3d', (c) => {
+    return c.html(renderPheromoneTerrain3D());
   });
 
   return app;
