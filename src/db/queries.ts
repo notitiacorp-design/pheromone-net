@@ -84,6 +84,8 @@ export interface IndexEntry {
   failure_rate_24h: number;
   last_failure_type: FailureType | null;
   last_workaround: string | null;
+  last_http_status: number | null;
+  last_snippet: string | null;
   shared_domain_group: string | null;
   updated_at: number | null;
 }
@@ -243,6 +245,20 @@ export function getPheromoneIndex(
       COALESCE(p.failure_rate_24h, 0) AS failure_rate_24h,
       p.last_failure_type,
       p.last_workaround,
+      (
+        SELECT r.http_status
+        FROM probe_runs r
+        WHERE r.endpoint_id = e.id AND r.ok = 0
+        ORDER BY r.ts DESC
+        LIMIT 1
+      ) AS last_http_status,
+      (
+        SELECT r.snippet
+        FROM probe_runs r
+        WHERE r.endpoint_id = e.id AND r.ok = 0
+        ORDER BY r.ts DESC
+        LIMIT 1
+      ) AS last_snippet,
       p.shared_domain_group,
       p.updated_at
     FROM endpoints e

@@ -402,26 +402,33 @@ const SCRIPT_3D = `
         .map((it) => {
           const q = quadrants[it.category] || { sx: 1, sz: 1 };
           const key = it.shared_domain_group ? it.shared_domain_group + ':' + it.endpoint_id : it.endpoint_id;
-          const rx = 0.65 + hashUnit(key + ':x') * 2.85;
-          const rz = 0.65 + hashUnit(key + ':z') * 2.85;
+          const rx = 0.55 + hashUnit(key + ':x') * 3.25;
+          const rz = 0.55 + hashUnit(key + ':z') * 3.25;
+          const statusTag = it.last_http_status ? 'HTTP ' + it.last_http_status : (it.last_failure_type || 'err');
+          const proof = (it.last_snippet || '').replace(/\s+/g, ' ').slice(0, 115);
           return {
             name: it.name,
+            url: it.url,
             cat: it.category,
+            statusTag,
+            proof,
             x: q.sx * rx,
             z: q.sz * rz,
             score: it.friction_score,
-            sigma: it.shared_domain_group ? 0.78 : 0.68
+            sigma: it.shared_domain_group ? 0.58 : 0.50
           };
         });
     }
 
     let allPeaks = [];
     let activePeaks = [];
+    let projectedLabels = [];
     let totalEndpoints = 0;
     let activeCat = 'all';
+    let labelMode = 'auto';
     let decayHours = 0;
     let autoOrbit = true;
-    let yaw = 0.65, pitch = 0.58, radius = 10.2;
+    let yaw = 0.65, pitch = 0.58, radius = 11.2;
     let dragging = false, lastX = 0, lastY = 0;
 
     function rebuildParticles() {
@@ -488,7 +495,7 @@ const SCRIPT_3D = `
 
     function render(nowMs) {
       const t = nowMs * 0.001;
-      if (autoOrbit && !dragging) yaw += 0.0024;
+      if (autoOrbit && !dragging) yaw += 0.0022;
       const decay = Math.pow(0.5, decayHours / 12);
       const w = window.innerWidth, h = window.innerHeight;
 
@@ -511,7 +518,7 @@ const SCRIPT_3D = `
       activePeaks.slice(0, 48).forEach((p, i) => {
         peakArr[i * 4 + 0] = p.x;
         peakArr[i * 4 + 1] = p.z;
-        peakArr[i * 4 + 2] = Math.min(2.6, (p.score / 35.0) * 2.15);
+        peakArr[i * 4 + 2] = Math.min(2.6, (p.score / 35.0) * 2.0);
         peakArr[i * 4 + 3] = 1.0 / (2.0 * p.sigma * p.sigma);
       });
 
@@ -536,29 +543,45 @@ const SCRIPT_3D = `
       gl.depthMask(true);
 
       lctx.clearRect(0, 0, w, h);
-      lctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
-      activePeaks.forEach((p) => {
-        const peakH = Math.min(2.6, (p.score / 35.0) * 2.15) * decay + 0.35;
-        const pt = projectPoint(vp, p.x, peakH, p.z, w, h);
-        if (!pt || pt.sx < 20 || pt.sx > w - 20 || pt.sy < 20 || pt.sy > h - 20) return;
-        const scoreNow = (p.score * decay).toFixed(1);
-        const label = p.name + ' · ' + scoreNow;
-        const tw = lctx.measureText(label).width;
-        lctx.fillStyle = 'rgba(2, 6, 4, 0.74)';
-        lctx.strokeStyle = Number(scoreNow) >= 25 ? 'rgba(255,77,79,0.55)' : 'rgba(67,245,140,0.45)';
-        lctx.lineWidth = 1;
-        lctx.beginPath();
-        lctx.roundRect(pt.sx - tw / 2 - 6, pt.sy - 18, tw + 12, 18, 4);
-        lctx.fill();
-        lctx.stroke();
-        lctx.fillStyle = '#E6F2EB';
-        lctx.textAlign = 'center';
-        lctx.fillText(label, pt.sx, pt.sy - 5);
-      });
+      projectedLabels = [];
+      if (labelMode !== 'off') {
+        lctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const placed = [];
+        activePeaks.forEach((p) => {
+          const peakH = Math.min(2.6, (p.score / 35.0) * 2.0) * decay + 0.35;
+          const pt = projectPoint(vp, p.x, peakH, p.z, w, h);
+          if (!pt || pt.sx < 20 || pt.sx > w - 20 || pt.sy < 54 || pt.sy > h - 54) return;
+          const scoreNow = (p.score * decay).toFixed(1);
+          const label = p.name + ' [' + p.statusTag + '] · ' + scoreNow;
+          const tw = lctx.measureText(label).width;
+          const box = { x1: pt.sx - tw / 2 - 5, y1: pt.sy - 15, x2: pt.sx + tw / 2 + 5, y2: pt.sy + 1 };
+          projectedLabels.push({ p, x: pt.sx, y: pt.sy });
+
+          if (labelMode === 'auto') {
+            const overlaps = placed.some(
+              (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+            );
+            if (overlaps) return;
+            placed.push(box);
+          }
+
+          lctx.fillStyle = 'rgba(2, 6, 4, 0.78)';
+          lctx.strokeStyle = Number(scoreNow) >= 25 ? 'rgba(255,77,79,0.6)' : 'rgba(67,245,140,0.45)';
+          lctx.lineWidth = 1;
+          lctx.beginPath();
+          lctx.roundRect(box.x1, box.y1, tw + 10, 16, 4);
+          lctx.fill();
+          lctx.stroke();
+          lctx.fillStyle = '#E6F2EB';
+          lctx.textAlign = 'center';
+          lctx.fillText(label, pt.sx, pt.sy - 4);
+        });
+      }
 
       requestAnimationFrame(render);
     }
 
+    const proofEl = document.getElementById('proof-line');
     glCanvas.addEventListener('pointerdown', (e) => {
       dragging = true;
       lastX = e.clientX;
@@ -566,17 +589,27 @@ const SCRIPT_3D = `
       glCanvas.setPointerCapture(e.pointerId);
     });
     glCanvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      yaw += (e.clientX - lastX) * 0.007;
-      pitch = Math.max(0.18, Math.min(1.38, pitch + (e.clientY - lastY) * 0.006));
-      lastX = e.clientX;
-      lastY = e.clientY;
+      if (dragging) {
+        yaw += (e.clientX - lastX) * 0.007;
+        pitch = Math.max(0.18, Math.min(1.38, pitch + (e.clientY - lastY) * 0.006));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        return;
+      }
+      let best = null, bestD = 36;
+      for (const item of projectedLabels) {
+        const d = Math.hypot(item.x - e.clientX, item.y - e.clientY);
+        if (d < bestD) { bestD = d; best = item.p; }
+      }
+      if (best && proofEl) {
+        proofEl.textContent = best.name + ' (' + best.statusTag + '): ' + (best.proof || best.url);
+      }
     });
     glCanvas.addEventListener('pointerup', () => { dragging = false; });
-    glCanvas.addEventListener('dblclick', () => { yaw = 0.65; pitch = 0.58; radius = 10.2; });
+    glCanvas.addEventListener('dblclick', () => { yaw = 0.65; pitch = 0.58; radius = 11.2; });
     glCanvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      radius = Math.max(5.5, Math.min(18.0, radius + e.deltaY * 0.008));
+      radius = Math.max(5.5, Math.min(19.0, radius + e.deltaY * 0.008));
     }, { passive: false });
 
     document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -590,6 +623,12 @@ const SCRIPT_3D = `
     document.getElementById('decay-slider').addEventListener('input', (e) => {
       decayHours = Number(e.target.value);
       updateStats();
+    });
+
+    const labelsBtn = document.getElementById('labels-btn');
+    labelsBtn.addEventListener('click', () => {
+      labelMode = labelMode === 'auto' ? 'all' : labelMode === 'all' ? 'off' : 'auto';
+      labelsBtn.textContent = 'LABELS: ' + labelMode.toUpperCase();
     });
 
     const orbitBtn = document.getElementById('orbit-btn');
@@ -660,6 +699,7 @@ export const PheromoneTerrain3DPage: FC = () => (
             <span>½-vie</span>
             <input id="decay-slider" type="range" min="0" max="48" step="0.5" value="0" />
           </label>
+          <button id="labels-btn" class="btn" type="button" style="color:#43F58C;">LABELS: AUTO</button>
           <button id="orbit-btn" class="btn" type="button" style="color:#43F58C;">ORBIT: ON</button>
           <a class="btn" href="/">← Index</a>
         </div>
@@ -670,8 +710,8 @@ export const PheromoneTerrain3DPage: FC = () => (
           <span style="font-size:10px;text-transform:uppercase;color:#8aa395;">Phéromone</span>
           <div class="ramp" />
         </div>
-        <div style="color:#E6F2EB;">
-          Glisser : pivoter · Molette : zoom · Double-clic : reset · Auto-sync /api/index (60s)
+        <div id="proof-line" style="color:#E6F2EB;word-break:break-word;">
+          Survole un pic pour voir la preuve HTTP/erreur brute · Glisser : pivoter
         </div>
       </div>
 

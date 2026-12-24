@@ -816,14 +816,6 @@
     "expected_auth": true
   },
   {
-    "id": "checkout-mollie-methods",
-    "url": "https://api.mollie.com/v2/methods",
-    "name": "Mollie Payments API",
-    "category": "checkout",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
     "id": "checkout-polar-products",
     "url": "https://api.polar.sh/v1/products/",
     "name": "Polar.sh Commerce API",
@@ -1016,14 +1008,6 @@
     "expected_auth": true
   },
   {
-    "id": "mcp-waystation",
-    "url": "https://waystation.ai/mcp",
-    "name": "WayStation MCP",
-    "category": "mcp",
-    "probe_type": "mcp_init",
-    "expected_auth": true
-  },
-  {
     "id": "mcp-zine",
     "url": "https://www.zine.ai/mcp",
     "name": "Zine Memory MCP",
@@ -1051,14 +1035,6 @@
     "id": "mcp-needle-ai",
     "url": "https://mcp.needle-ai.com/mcp",
     "name": "Needle RAG MCP",
-    "category": "mcp",
-    "probe_type": "mcp_init",
-    "expected_auth": true
-  },
-  {
-    "id": "mcp-dappier",
-    "url": "https://mcp.dappier.com/mcp",
-    "name": "Dappier RAG MCP",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -1107,14 +1083,6 @@
     "id": "mcp-polarsignals",
     "url": "https://api.polarsignals.com/api/mcp/",
     "name": "Polar Signals MCP",
-    "category": "mcp",
-    "probe_type": "mcp_init",
-    "expected_auth": true
-  },
-  {
-    "id": "mcp-customgpt",
-    "url": "https://mcp.customgpt.ai",
-    "name": "CustomGPT.ai MCP",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -1448,14 +1416,6 @@
     "expected_auth": true
   },
   {
-    "id": "fal-queue",
-    "url": "https://queue.fal.run/fal-ai/flux/schnell",
-    "name": "Fal.ai Inference Queue",
-    "category": "ai_api",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
     "id": "bfl-api",
     "url": "https://api.bfl.ml/v1/get_result",
     "name": "Black Forest Labs API",
@@ -1464,33 +1424,9 @@
     "expected_auth": true
   },
   {
-    "id": "runpod-api",
-    "url": "https://api.runpod.io/graphql",
-    "name": "RunPod Serverless API",
-    "category": "ai_api",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
-    "id": "modal-api",
-    "url": "https://api.modal.com/v1/health",
-    "name": "Modal Cloud API",
-    "category": "ai_api",
-    "probe_type": "http_get",
-    "expected_auth": false
-  },
-  {
     "id": "pinecone-indexes",
     "url": "https://api.pinecone.io/indexes",
     "name": "Pinecone Vector API",
-    "category": "ai_api",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
-    "id": "qdrant-cloud",
-    "url": "https://cloud.qdrant.io/api/v1/accounts",
-    "name": "Qdrant Cloud API",
     "category": "ai_api",
     "probe_type": "http_get",
     "expected_auth": true
@@ -1528,36 +1464,12 @@
     "expected_auth": true
   },
   {
-    "id": "firecrawl-api",
-    "url": "https://api.firecrawl.dev/v1/scrape",
-    "name": "Firecrawl Scrape API",
-    "category": "ai_api",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
     "id": "browserbase-sessions",
     "url": "https://api.browserbase.com/v1/sessions",
     "name": "Browserbase Sessions API",
     "category": "ai_api",
     "probe_type": "http_get",
     "expected_auth": true
-  },
-  {
-    "id": "x402-0xarchive",
-    "url": "https://0xarchive.io/facilitator/supported",
-    "name": "0xArchive x402 Facilitator",
-    "category": "x402",
-    "probe_type": "x402_head",
-    "expected_auth": false
-  },
-  {
-    "id": "x402-list-api",
-    "url": "https://x402-list.com/api/services",
-    "name": "x402-list Directory API",
-    "category": "x402",
-    "probe_type": "x402_head",
-    "expected_auth": false
   },
   {
     "id": "x402-piprail",
@@ -1635,22 +1547,6 @@
     "id": "checkout-coinbase-commerce",
     "url": "https://api.commerce.coinbase.com/charges",
     "name": "Coinbase Commerce API",
-    "category": "checkout",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
-    "id": "checkout-chargebee",
-    "url": "https://api.chargebee.com/v2/subscriptions",
-    "name": "Chargebee Billing API",
-    "category": "checkout",
-    "probe_type": "http_get",
-    "expected_auth": true
-  },
-  {
-    "id": "checkout-recurly",
-    "url": "https://v3.recurly.com/accounts",
-    "name": "Recurly Subscriptions API",
     "category": "checkout",
     "probe_type": "http_get",
     "expected_auth": true

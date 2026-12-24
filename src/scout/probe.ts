@@ -244,12 +244,26 @@ export async function probeEndpoint(
   } catch (err) {
     const latencyMs = Math.max(0, nowFn() - startedAt);
     const message = err instanceof Error ? err.message : String(err);
+    const cause = err instanceof Error && 'cause' in err ? (err as { cause?: unknown }).cause : undefined;
+    const causeCode =
+      cause && typeof cause === 'object' && 'code' in cause && typeof (cause as { code?: unknown }).code === 'string'
+        ? (cause as { code: string }).code
+        : null;
+    const causeMsg =
+      cause && typeof cause === 'object' && 'message' in cause && typeof (cause as { message?: unknown }).message === 'string'
+        ? (cause as { message: string }).message
+        : null;
+    const detailed = causeCode
+      ? `${message} (${causeCode}${causeMsg ? `: ${causeMsg}` : ''})`
+      : causeMsg
+        ? `${message} (${causeMsg})`
+        : message;
     const isAbort =
       (err instanceof Error && err.name === 'AbortError') ||
       message.toLowerCase().includes('abort') ||
       message.toLowerCase().includes('timeout');
     const failureType: FailureType = isAbort ? 'timeout' : 'http_5xx';
-    const snippet = message.slice(0, 500);
+    const snippet = detailed.slice(0, 500);
     const signatureHash = computeSignatureHash(
       endpoint.id,
       failureType,

@@ -552,6 +552,14 @@ export const AgentFrictionIndexPage: FC<{
                       </td>
                       <td>
                         <span class="badge">{entry.last_failure_type ?? 'none'}</span>
+                        {entry.friction_score > 0 && entry.last_http_status ? (
+                          <span class="badge badge-auth">HTTP {entry.last_http_status}</span>
+                        ) : null}
+                        {entry.friction_score > 0 && entry.last_snippet ? (
+                          <div class="ep-url" style="margin-top:4px;max-width:300px;">
+                            {entry.last_snippet.replace(/\s+/g, ' ').slice(0, 120)}
+                          </div>
+                        ) : null}
                       </td>
                       <td>{entry.last_workaround ?? '—'}</td>
                       <td style="white-space:nowrap;color:#8aa395;font-family:var(--font-mono);font-size:0.79rem;">
