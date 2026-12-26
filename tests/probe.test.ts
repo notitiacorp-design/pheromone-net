@@ -197,4 +197,51 @@ describe('deterministic probes', () => {
     expect(wafRes.run.ok).toBe(0);
     expect(wafRes.run.failure_type).toBe('antibot_waf');
   });
+
+  it('sends MCP 2025-03-26 header/version, handles open SSE streams, and flags Imunify360 WAF', async () => {
+    let seenHeaders: Record<string, string> = {};
+    let seenBody = '';
+    const openSseFetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      seenHeaders = (init?.headers ?? {}) as Record<string, string>;
+      seenBody = String(init?.body ?? '');
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(
+            new TextEncoder().encode(
+              'event: message\ndata: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26","capabilities":{}}}\n\n'
+            )
+          );
+          // Intentionally left open to simulate persistent SSE server
+        },
+      });
+      return new Response(stream, {
+        status: 200,
+        headers: { 'content-type': 'text/event-stream' },
+      });
+    }) as unknown as typeof fetch;
+
+    const sseRes = await probeEndpoint(
+      { id: 'mcp-gitmcp-docs', url: 'https://gitmcp.io/docs', probe_type: 'mcp_init' },
+      { fetchFn: openSseFetch, lookupFn: mockLookup, timeoutMs: 1000 }
+    );
+    expect(seenHeaders['MCP-Protocol-Version']).toBe('2025-03-26');
+    expect(JSON.parse(seenBody).params.protocolVersion).toBe('2025-03-26');
+    expect(sseRes.run.ok).toBe(1);
+    expect(sseRes.run.failure_type).toBe('none');
+
+    const imunifyFetch = vi.fn(
+      async () =>
+        new Response(
+          '{ "message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted" }',
+          { status: 403, headers: { 'content-type': 'application/json' } }
+        )
+    ) as unknown as typeof fetch;
+
+    const wafRes = await probeEndpoint(
+      { id: 'mcp-agentbit', url: 'https://agentbit.app/mcp', probe_type: 'mcp_init' },
+      { fetchFn: imunifyFetch, lookupFn: mockLookup }
+    );
+    expect(wafRes.run.ok).toBe(0);
+    expect(wafRes.run.failure_type).toBe('antibot_waf');
+  });
 });

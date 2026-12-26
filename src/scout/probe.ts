@@ -54,6 +54,8 @@ export function detectAntibotWaf(
     lowerBody.includes('cf-browser-verification') ||
     lowerBody.includes('geo.captcha-delivery.com') ||
     lowerBody.includes('datadome') ||
+    lowerBody.includes('imunify360') ||
+    lowerBody.includes('bot-protection') ||
     (lowerBody.includes('access denied') && lowerBody.includes('reference #'))
   ) {
     return true;
@@ -123,6 +125,34 @@ function isValidMcpInitializeResponse(headers: Headers, body: string): boolean {
   }
 }
 
+async function readResponseBody(res: Response): Promise<string> {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('text/event-stream') || !res.body) {
+    return res.text();
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  try {
+    while (buf.length < 4096) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      if (
+        buf.includes('"jsonrpc"') &&
+        (buf.includes('"result"') || buf.includes('"error"'))
+      ) {
+        break;
+      }
+    }
+    buf += decoder.decode();
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+  return buf;
+}
+
 export async function probeEndpoint(
   endpoint: Pick<Endpoint, 'id' | 'url' | 'probe_type'> & {
     expected_auth?: number | boolean;
@@ -155,6 +185,7 @@ export async function probeEndpoint(
             headers: {
               'Content-Type': 'application/json',
               Accept: 'application/json, text/event-stream',
+              'MCP-Protocol-Version': '2025-03-26',
               'User-Agent': 'PheromoneNet-Scout/1.0',
             },
             body: JSON.stringify({
@@ -162,7 +193,7 @@ export async function probeEndpoint(
               id: 1,
               method: 'initialize',
               params: {
-                protocolVersion: '2024-11-05',
+                protocolVersion: '2025-03-26',
                 capabilities: {},
                 clientInfo: { name: 'pheromone-scout', version: '1.0.0' },
               },
@@ -179,9 +210,9 @@ export async function probeEndpoint(
           };
 
     const res = await fetchFn(endpoint.url, init);
-    const latencyMs = Math.max(0, nowFn() - startedAt);
     const providerHint = extractProviderHint(res.headers);
-    const rawBody = await res.text();
+    const rawBody = await readResponseBody(res);
+    const latencyMs = Math.max(0, nowFn() - startedAt);
     const snippet = rawBody.slice(0, 500);
     const status = res.status;
     const expectsAuth = Boolean(endpoint.expected_auth);

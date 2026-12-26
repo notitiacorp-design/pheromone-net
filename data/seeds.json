@@ -173,7 +173,7 @@
     "name": "Jina AI Reader",
     "category": "ai_api",
     "probe_type": "http_get",
-    "expected_auth": false
+    "expected_auth": true
   },
   {
     "id": "deepinfra-models",
@@ -197,7 +197,7 @@
     "name": "GitHub REST API",
     "category": "ai_api",
     "probe_type": "http_get",
-    "expected_auth": false
+    "expected_auth": true
   },
   {
     "id": "cloudflare-trace",
@@ -250,7 +250,7 @@
   {
     "id": "mcp-cloudflare-bindings",
     "url": "https://bindings.mcp.cloudflare.com/sse",
-    "name": "Cloudflare Workers Bindings MCP",
+    "name": "Cloudflare Workers Bindings MCP (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -258,7 +258,7 @@
   {
     "id": "mcp-cloudflare-observability",
     "url": "https://observability.mcp.cloudflare.com/sse",
-    "name": "Cloudflare Observability MCP",
+    "name": "Cloudflare Observability MCP (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -285,7 +285,7 @@
     "name": "Stripe MCP Server",
     "category": "mcp",
     "probe_type": "mcp_init",
-    "expected_auth": false
+    "expected_auth": true
   },
   {
     "id": "mcp-sentry",
@@ -353,7 +353,7 @@
   },
   {
     "id": "mcp-vercel",
-    "url": "https://mcp.vercel.com/mcp",
+    "url": "https://mcp.vercel.com/",
     "name": "Vercel MCP Server",
     "category": "mcp",
     "probe_type": "mcp_init",
@@ -370,7 +370,7 @@
   {
     "id": "mcp-asana",
     "url": "https://mcp.asana.com/sse",
-    "name": "Asana MCP Server",
+    "name": "Asana MCP Server (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -514,7 +514,7 @@
   {
     "id": "mcp-semgrep",
     "url": "https://mcp.semgrep.ai/sse",
-    "name": "Semgrep Security MCP",
+    "name": "Semgrep Security MCP (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": false
@@ -776,14 +776,6 @@
     "expected_auth": true
   },
   {
-    "id": "checkout-shopify-storefront",
-    "url": "https://shop.app/api/health",
-    "name": "Shopify Shop Pay Edge",
-    "category": "checkout",
-    "probe_type": "http_get",
-    "expected_auth": false
-  },
-  {
     "id": "checkout-lemonsqueezy",
     "url": "https://api.lemonsqueezy.com/v1/checkouts",
     "name": "Lemon Squeezy Checkout API",
@@ -946,7 +938,7 @@
   {
     "id": "mcp-invideo",
     "url": "https://mcp.invideo.io/sse",
-    "name": "Invideo Platform MCP",
+    "name": "Invideo Platform MCP (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -1040,14 +1032,6 @@
     "expected_auth": true
   },
   {
-    "id": "mcp-mercadolibre",
-    "url": "https://mcp.mercadolibre.com/mcp",
-    "name": "Mercado Libre MCP",
-    "category": "mcp",
-    "probe_type": "mcp_init",
-    "expected_auth": true
-  },
-  {
     "id": "mcp-mercadopago",
     "url": "https://mcp.mercadopago.com/mcp",
     "name": "Mercado Pago MCP",
@@ -1074,7 +1058,7 @@
   {
     "id": "mcp-dodo-payments",
     "url": "https://mcp.dodopayments.com/sse",
-    "name": "Dodo Payments MCP",
+    "name": "Dodo Payments MCP (Legacy /sse)",
     "category": "mcp",
     "probe_type": "mcp_init",
     "expected_auth": true
@@ -1417,7 +1401,7 @@
   },
   {
     "id": "bfl-api",
-    "url": "https://api.bfl.ml/v1/get_result",
+    "url": "https://api.bfl.ai/v1/credits",
     "name": "Black Forest Labs API",
     "category": "ai_api",
     "probe_type": "http_get",
@@ -1573,6 +1557,54 @@
     "name": "Flutterwave Payments API",
     "category": "checkout",
     "probe_type": "http_get",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-asana-v2",
+    "url": "https://mcp.asana.com/v2/mcp",
+    "name": "Asana MCP Server (v2 /mcp)",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudflare-bindings-mcp",
+    "url": "https://bindings.mcp.cloudflare.com/mcp",
+    "name": "Cloudflare Workers Bindings MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-cloudflare-observability-mcp",
+    "url": "https://observability.mcp.cloudflare.com/mcp",
+    "name": "Cloudflare Observability MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-invideo-mcp",
+    "url": "https://mcp.invideo.io/mcp",
+    "name": "Invideo Platform MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-dodo-payments-mcp",
+    "url": "https://mcp.dodopayments.com/mcp",
+    "name": "Dodo Payments MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
+    "expected_auth": true
+  },
+  {
+    "id": "mcp-semgrep-mcp",
+    "url": "https://mcp.semgrep.ai/mcp",
+    "name": "Semgrep Security MCP",
+    "category": "mcp",
+    "probe_type": "mcp_init",
     "expected_auth": true
   }
 ]
