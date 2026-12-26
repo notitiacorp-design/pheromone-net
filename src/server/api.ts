@@ -119,6 +119,19 @@ export function createApiApp(
 ): Hono {
   const app = new Hono();
 
+  app.get('/health', (c) => {
+    const items = getPheromoneIndex(db);
+    const activeFriction = items.filter((e) => e.friction_score > 0).length;
+    const latestMs = items.reduce((max, e) => Math.max(max, e.updated_at ?? 0), 0);
+    return c.json({
+      status: 'ok',
+      endpoints: items.length,
+      active_friction: activeFriction,
+      last_updated_utc: latestMs > 0 ? new Date(latestMs).toISOString() : null,
+      uptime_s: Math.floor(process.uptime()),
+    });
+  });
+
   app.get('/api/index', (c) => {
     const rawCategory = c.req.query('category');
     const parsed = CategoryQuerySchema.safeParse(rawCategory || undefined);
