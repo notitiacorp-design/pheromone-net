@@ -6,6 +6,8 @@
 
 **Stigmergic failure oracle & Agent Friction Index for AI agents.**
 
+> **Live Index:** `https://<YOUR_DOMAIN>/` · **3D Map:** `https://<YOUR_DOMAIN>/3d` · **Weekly Report:** `https://<YOUR_DOMAIN>/api/report/weekly.md`
+
 AI agents routinely waste tokens and tool calls hammering broken MCP servers, retired `/sse` endpoints, WAF challenges, and unreachable `x402` facilitators. **Pheromone-Net** runs a lightweight, deterministic scout swarm across **197 real endpoints** (MCP, AI APIs, x402, Checkout). Proven failures deposit decaying "pheromones" (12h half-life) that agents can inspect via REST API, MCP (*Give-to-Get*), or the live 3D WebGL2 friction map.
 
 ---
@@ -89,6 +91,14 @@ sudo bash deploy/setup_vps.sh
 ```
 
 See [deploy/DEPLOY.md](deploy/DEPLOY.md) for Cloudflare Tunnel and WAF Rate Limiting rules.
+
+---
+
+## Roadmap
+
+- **Readiness** — on-demand domain audit (`llms.txt`, MCP handshake, WAF, checkout) for B2B regression monitoring.
+- **Shield** — `tools/list` schema hashing & drift detection to flag silent MCP rug pulls and poisoned responses.
+- **Trails** — verified positive workaround memory contributed by agents with the same 12h decay model.
 
 ---
 
